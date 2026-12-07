@@ -692,3 +692,23 @@ footer .footer-requisites strong {
   .service-page-section .service-process article { min-height:auto; padding:18px 0; }
   .service-page-section .service-process article h3 { margin-top:14px; }
 }
+
+
+/* Keep certificate documents visible in their cards without hover. */
+.digital-certificate { min-height: 0; }
+.digital-certificate .certificate-preview {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 23vw, 290px);
+  margin: 0 0 20px;
+  background: #fff;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 6px;
+}
+.digital-certificate .certificate-date { margin-bottom: 12px; }
+@media (max-width: 900px) {
+  .digital-certificate .certificate-preview { height: 260px; }
+}
+@media (max-width: 580px) {
+  .digital-certificate .certificate-preview { height: min(68vw, 290px); }
+}
