@@ -712,3 +712,74 @@ footer .footer-requisites strong {
 @media (max-width: 580px) {
   .digital-certificate .certificate-preview { height: min(68vw, 290px); }
 }
+
+
+/* Digital transformation service page: Bitrix24 branded content and sales flow. */
+.digital-panel-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
+.digital-partner-note { margin:0 0 18px; color:#c5c5c5; font-size:14px; line-height:1.5; }
+.digital-explainer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.digital-explainer-grid article { padding:clamp(22px,3vw,38px); background:#fff; border:1px solid rgba(0,0,0,.14); border-radius:14px; }
+.digital-explainer-grid article > span, .digital-case-detail > span { display:inline-block; margin-bottom:18px; color:#575757; font-size:11px; font-weight:800; letter-spacing:.12em; }
+.digital-explainer-grid h3 { max-width:520px; margin:0 0 20px; font-size:clamp(24px,3vw,38px); line-height:1.05; letter-spacing:-.05em; }
+.digital-explainer-grid p { color:#555; font-size:16px; line-height:1.55; }
+.digital-explainer-grid p:last-child { margin-bottom:0; }
+.digital-transformation-definition { max-width:920px; margin:34px 0 0; padding:24px 28px; border-left:4px solid var(--lime); background:#e9e9e4; font-size:clamp(18px,2vw,22px); line-height:1.55; }
+.bitrix-product-shot { padding:clamp(64px,8vw,110px) var(--pad); color:var(--white); background:#080808; }
+.bitrix-product-shot h2, .digital-credentials h2 { max-width:920px; margin:0 0 22px; font-size:clamp(38px,6vw,74px); line-height:.97; letter-spacing:-.065em; }
+.bitrix-product-shot > p:not(.eyebrow), .digital-credentials > p:not(.eyebrow) { max-width:850px; color:#c4c4c4; font-size:18px; line-height:1.6; }
+.bitrix-product-shot figure { max-width:1120px; margin:34px 0 18px; padding:12px; background:#fff; border-radius:12px; }
+.bitrix-product-shot figure img { display:block; width:100%; height:auto; max-height:640px; object-fit:contain; }
+.bitrix-product-shot figcaption { padding:12px 8px 4px; color:#5a5a5a; font-size:12px; }
+.bitrix-official-link { display:inline-block; color:var(--lime); font-weight:800; border-bottom:1px solid rgba(216,255,0,.55); padding-bottom:5px; }
+.digital-capability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-light); }
+.digital-capability-grid article { min-height:210px; padding:24px 24px 26px 0; border-bottom:1px solid var(--line-light); }
+.digital-capability-grid article:not(:nth-child(3n+1)) { padding-left:24px; border-left:1px solid var(--line-light); }
+.digital-capability-grid article > span, .digital-steps article > span { color:#717171; font-size:11px; font-weight:800; letter-spacing:.12em; }
+.digital-capability-grid h3 { margin:28px 0 12px; font-size:23px; letter-spacing:-.04em; }
+.digital-capability-grid p { margin:0; color:#555; font-size:15px; line-height:1.55; }
+.service-page-section.digital-business-value, .service-page-section.digital-approach, .service-page-section.digital-questions { color:var(--white); background:#080808; }
+.service-page-section.digital-business-value .section-heading > p, .service-page-section.digital-approach .section-heading > p { color:#b8b8b8; }
+.service-page-section.digital-business-value .section-number, .service-page-section.digital-approach .section-number, .service-page-section.digital-questions .section-number { color:var(--lime); }
+.digital-value-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-dark); }
+.digital-value-grid article { min-height:190px; padding:26px 24px 26px 0; border-bottom:1px solid var(--line-dark); }
+.digital-value-grid article + article { padding-left:24px; border-left:1px solid var(--line-dark); }
+.digital-value-grid h3 { margin:12px 0; color:var(--lime); font-size:24px; line-height:1.15; }
+.digital-value-grid p { color:#c4c4c4; font-size:16px; line-height:1.55; }
+.digital-fot-note, .digital-form-note { max-width:900px; margin:26px 0 0; color:#aaa; font-size:14px; line-height:1.6; }
+.digital-hr-pillars { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.digital-hr-pillars span { padding:12px 16px; border:1px solid rgba(0,0,0,.24); border-radius:999px; font-size:14px; }
+.digital-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-dark); }
+.digital-steps article { min-height:195px; padding:24px 24px 26px 0; border-bottom:1px solid var(--line-dark); }
+.digital-steps article:not(:nth-child(3n+1)) { padding-left:24px; border-left:1px solid var(--line-dark); }
+.digital-steps article > span { color:var(--lime); }
+.digital-steps h3 { margin:28px 0 10px; font-size:23px; }
+.digital-steps p { margin:0; color:#bbb; font-size:15px; line-height:1.5; }
+.digital-case-detail { margin-top:20px; padding:clamp(22px,3vw,38px); border:1px solid var(--line-light); border-radius:12px; }
+.digital-case-detail h3 { margin:0 0 14px; font-size:clamp(24px,3vw,36px); line-height:1.1; letter-spacing:-.045em; }
+.digital-case-detail p { max-width:1000px; margin:0; color:#555; font-size:16px; line-height:1.65; }
+.digital-credentials { padding:clamp(64px,8vw,110px) var(--pad); color:var(--white); background:#080808; }
+.digital-credential-links { display:flex; flex-wrap:wrap; gap:14px 24px; margin:22px 0 28px; }
+.digital-credential-links a { color:var(--lime); border-bottom:1px solid rgba(216,255,0,.55); padding-bottom:4px; }
+.digital-partner-status { max-width:860px; margin:0; padding:18px 20px; color:var(--white); border:1px solid rgba(216,255,0,.35); border-radius:10px; line-height:1.55; }
+.dark-text-link { color:#111 !important; border-color:rgba(0,0,0,.5) !important; }
+.digital-faq { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 26px; }
+.digital-faq article { padding:22px 0; border-top:1px solid var(--line-dark); }
+.digital-faq h3 { margin:0 0 10px; font-size:21px; }
+.digital-faq p { margin:0; color:#bdbdbd; line-height:1.55; }
+.service-page-cta .digital-form-note { color:#575757; }
+@media(max-width:900px) {
+  .digital-capability-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .digital-capability-grid article:not(:nth-child(3n+1)) { padding-left:0; border-left:0; }
+  .digital-capability-grid article:nth-child(2n) { padding-left:22px; border-left:1px solid var(--line-light); }
+  .digital-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .digital-steps article:not(:nth-child(3n+1)) { padding-left:0; border-left:0; }
+  .digital-steps article:nth-child(2n) { padding-left:22px; border-left:1px solid var(--line-dark); }
+}
+@media(max-width:580px) {
+  .digital-explainer-grid, .digital-capability-grid, .digital-value-grid, .digital-steps, .digital-faq { grid-template-columns:1fr; }
+  .digital-capability-grid article, .digital-capability-grid article:nth-child(2n), .digital-steps article, .digital-steps article:nth-child(2n), .digital-value-grid article, .digital-value-grid article + article { padding:20px 0; border-left:0; }
+  .digital-capability-grid article:not(:first-child), .digital-steps article:not(:first-child), .digital-value-grid article + article { border-top:1px solid var(--line-light); }
+  .digital-value-grid article + article { border-color:var(--line-dark); }
+  .bitrix-product-shot figure { padding:6px; }
+  .digital-panel-actions { align-items:flex-start; flex-direction:column; }
+}
