@@ -39,10 +39,18 @@ window.addEventListener('resize', () => {
 
 document.querySelectorAll('.js-open-form').forEach((button) => {
   button.addEventListener('click', () => {
-    serviceField.value = button.dataset.service || 'Консультация';
+    serviceField.value = button.dataset.service || 'Другая задача / консультация';
     leadDialog.showModal();
   });
 });
+
+const requestParams = new URLSearchParams(window.location.search);
+const requestedService = requestParams.get('service');
+if (requestParams.get('request') === '1') {
+  const matchingOption = Array.from(serviceField.options).find((option) => option.value === requestedService);
+  if (matchingOption) serviceField.value = matchingOption.value;
+  leadDialog.showModal();
+}
 
 document.querySelectorAll('.js-open-resume').forEach((button) => {
   button.addEventListener('click', () => {
