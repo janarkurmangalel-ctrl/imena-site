@@ -783,3 +783,6 @@ footer .footer-requisites strong {
   .bitrix-product-shot figure { padding:6px; }
   .digital-panel-actions { align-items:flex-start; flex-direction:column; }
 }
+
+.cross-process-intro { max-width:950px; margin:0 0 26px; color:#c6c6c6; font-size:clamp(17px,1.8vw,20px); line-height:1.6; }
+.cross-process-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 26px; margin-top:28px; }
