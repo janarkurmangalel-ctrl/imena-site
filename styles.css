@@ -786,3 +786,38 @@ footer .footer-requisites strong {
 
 .cross-process-intro { max-width:950px; margin:0 0 26px; color:#c6c6c6; font-size:clamp(17px,1.8vw,20px); line-height:1.6; }
 .cross-process-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 26px; margin-top:28px; }
+
+
+/* Bitrix24 brand system for the digital transformation service page. */
+.digital-transformation-page { --b24-cyan:#0BBBEF; --b24-blue:#005893; }
+.digital-transformation-page .service-page-hero {
+  background-image: radial-gradient(ellipse 48% 42% at 96% 8%, rgba(11,187,239,.22), transparent 72%), radial-gradient(ellipse 30% 30% at 85% 18%, rgba(0,88,147,.22), transparent 75%);
+}
+.digital-transformation-page .bitrix24-brand-lockup { display:flex; align-items:center; flex-wrap:wrap; gap:18px; width:fit-content; margin:0 0 20px; padding:14px 18px; background:rgba(255,255,255,.96); border:1px solid rgba(11,187,239,.3); border-radius:12px; box-shadow:0 12px 38px rgba(0,88,147,.18); }
+.digital-transformation-page .bitrix24-logo { display:block; width:min(195px,44vw); height:auto; }
+.digital-transformation-page .bitrix24-brand-label { padding-left:18px; color:#17324a; border-left:1px solid rgba(0,88,147,.22); font-size:13px; font-weight:750; letter-spacing:.02em; }
+.digital-transformation-page .service-page-hero .eyebrow { color:#8ee8ff; }
+.digital-transformation-page .section-number::before { content:"B24"; display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:24px; margin-right:10px; padding:0 7px; color:#fff; background:linear-gradient(120deg,var(--b24-cyan),var(--b24-blue)); border-radius:6px; font-size:10px; font-weight:900; letter-spacing:.04em; vertical-align:middle; }
+.digital-transformation-page .service-page-section .section-number { color:var(--b24-blue); }
+.digital-transformation-page .service-page-section.section-dark .section-number { color:#91eaff; }
+.digital-transformation-page .digital-explainer-grid article,
+.digital-transformation-page .digital-capability-grid article,
+.digital-transformation-page .digital-case-detail { border-top-color:rgba(11,187,239,.5); }
+.digital-transformation-page .digital-explainer-grid article { box-shadow:inset 0 3px 0 rgba(11,187,239,.82),0 8px 30px rgba(0,88,147,.06); }
+.digital-transformation-page .digital-capability-grid article > span,
+.digital-transformation-page .digital-steps article > span { color:var(--b24-blue); }
+.digital-transformation-page .digital-business-value .digital-value-grid,
+.digital-transformation-page .digital-approach .digital-steps { border-top-color:rgba(11,187,239,.45); }
+.digital-transformation-page .digital-value-grid h3 { color:#65dafa; }
+.digital-transformation-page .digital-steps article > span { color:#65dafa; }
+.digital-transformation-page .service-page-section .text-link,
+.digital-transformation-page .bitrix-official-link,
+.digital-transformation-page .digital-credential-links a { color:var(--b24-cyan); }
+.digital-transformation-page .digital-hr-pillars span { border-color:rgba(0,88,147,.3); box-shadow:inset 0 2px 0 rgba(11,187,239,.65); }
+.digital-transformation-page .digital-case-detail > span { color:var(--b24-blue); }
+.digital-transformation-page .service-page-cta { background-image:radial-gradient(ellipse 55% 55% at 100% 0%,rgba(11,187,239,.18),transparent 70%); }
+.digital-transformation-page .service-page-cta .button { box-shadow:0 8px 28px rgba(11,187,239,.2); }
+@media(max-width:580px) {
+  .digital-transformation-page .bitrix24-brand-lockup { gap:12px; padding:12px 14px; }
+  .digital-transformation-page .bitrix24-brand-label { padding-left:12px; font-size:11px; }
+}
