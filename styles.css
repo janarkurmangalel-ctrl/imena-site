@@ -821,3 +821,83 @@ footer .footer-requisites strong {
   .digital-transformation-page .bitrix24-brand-lockup { gap:12px; padding:12px 14px; }
   .digital-transformation-page .bitrix24-brand-label { padding-left:12px; font-size:11px; }
 }
+
+
+/* Clear contact hierarchy on the homepage. */
+.home-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+  align-items: start;
+  gap: clamp(36px, 7vw, 96px);
+  width: 100%;
+}
+.home-contact-copy h2 {
+  max-width: 760px;
+  margin: 20px 0 20px;
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.home-contact-copy > p {
+  max-width: 560px;
+  margin: 0 0 28px;
+  color: rgba(0,0,0,.72);
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.55;
+}
+.home-contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  border-top: 1px solid rgba(0,0,0,.28);
+}
+.home-contact-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(0,0,0,.22);
+}
+.home-contact-item > span {
+  color: rgba(0,0,0,.65);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.home-contact-item strong {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.home-contact-item:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+footer > .footer-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+footer > .footer-contacts .footer-column-title {
+  color: var(--white);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+footer > .footer-contacts a,
+footer > .footer-contacts span { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .home-contact-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 580px) {
+  .home-contact-grid { gap: 26px; }
+  .home-contact-list { grid-template-columns: 1fr; }
+  .home-contact-item { padding: 14px 0; }
+  .home-contact-copy h2 { max-width: 100%; font-size: clamp(38px, 11vw, 54px); }
+  footer > .footer-contacts { gap: 10px; }
+}
