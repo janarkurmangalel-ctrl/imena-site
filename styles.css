@@ -948,3 +948,28 @@ footer > .footer-contacts span { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   #services .service-row { transition: none; }
 }
+
+
+/* Make the cross-process digital solutions heading a clear Bitrix24 link. */
+.digital-transform-title-link {
+  display: inline;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  transition: color .22s ease, text-decoration-color .22s ease, text-shadow .22s ease;
+}
+.digital-transform-title-link:hover,
+.digital-transform-title-link:focus-visible {
+  color: #28C5F4;
+  text-decoration-color: #0BBBEF;
+  text-shadow: 0 0 24px rgba(11,187,239,.24);
+}
+.digital-transform-title-link:focus-visible {
+  outline: 2px solid #0BBBEF;
+  outline-offset: 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .digital-transform-title-link { transition: none; }
+}
