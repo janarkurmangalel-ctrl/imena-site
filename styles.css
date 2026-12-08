@@ -901,3 +901,50 @@ footer > .footer-contacts span { overflow-wrap: anywhere; }
   .home-contact-copy h2 { max-width: 100%; font-size: clamp(38px, 11vw, 54px); }
   footer > .footer-contacts { gap: 10px; }
 }
+
+
+/* Brand-colored hover and keyboard focus for the homepage service list. */
+#services .service-row {
+  position: relative;
+  border-left: 2px solid transparent;
+  transition: background .25s ease, border-color .25s ease, padding .25s ease, box-shadow .25s ease;
+}
+#services .service-row:hover,
+#services .service-row:focus-within {
+  padding-left: 16px;
+  background: linear-gradient(90deg, rgba(216,255,0,.12), rgba(216,255,0,.035) 62%, transparent);
+  border-left-color: rgba(216,255,0,.72);
+}
+#services .service-row:hover h3 a,
+#services .service-row:focus-within h3 a {
+  color: var(--lime);
+}
+#services .service-row:hover .service-no,
+#services .service-row:focus-within .service-no,
+#services .service-row:hover .price,
+#services .service-row:focus-within .price,
+#services .service-row:hover > a,
+#services .service-row:focus-within > a,
+#services .service-row:hover > button,
+#services .service-row:focus-within > button {
+  color: var(--lime);
+}
+#services .service-row.digital-service:hover,
+#services .service-row.digital-service:focus-within {
+  background: linear-gradient(90deg, rgba(11,187,239,.17), rgba(0,88,147,.08) 62%, transparent);
+  border-left-color: #0BBBEF;
+  box-shadow: inset 0 0 0 1px rgba(11,187,239,.24);
+}
+#services .service-row.digital-service:hover h3 a,
+#services .service-row.digital-service:focus-within h3 a,
+#services .service-row.digital-service:hover .service-no,
+#services .service-row.digital-service:focus-within .service-no,
+#services .service-row.digital-service:hover .price,
+#services .service-row.digital-service:focus-within .price,
+#services .service-row.digital-service:hover > a,
+#services .service-row.digital-service:focus-within > a {
+  color: #28C5F4;
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .service-row { transition: none; }
+}
