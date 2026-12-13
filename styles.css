@@ -1064,3 +1064,14 @@ footer > .footer-contacts span { overflow-wrap: anywhere; }
   .bitrix-promo-actions { align-items: flex-start; flex-direction: column; }
   .bitrix-promo-cta { width: 100%; }
 }
+
+
+.bitrix-promo-banner {
+  display: block;
+  width: min(100%, 1440px);
+  height: auto;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 18px;
+  box-shadow: 0 18px 56px rgba(0,17,31,.25);
+}
