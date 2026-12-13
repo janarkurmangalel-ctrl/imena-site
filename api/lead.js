@@ -17,6 +17,39 @@ function clean(value, max = 250) {
   return String(value || '').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
+const bitrixUtmFields = ['UTM_SOURCE', 'UTM_MEDIUM', 'UTM_CAMPAIGN', 'UTM_CONTENT', 'UTM_TERM'];
+
+function getAttributionFields(attribution, service) {
+  const utmFields = {};
+  for (const field of bitrixUtmFields) {
+    const value = attribution?.utm?.[field.toLowerCase()];
+    if (typeof value === 'string' && value.trim()) {
+      utmFields[field] = clean(value, 255);
+    }
+  }
+
+  const rawReferrer = attribution?.referrerHost;
+  const referrer = typeof rawReferrer === 'string' ? rawReferrer.toLowerCase() : '';
+  const externalHost = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(referrer)
+    && referrer.length <= 253 && !['imena.kz', 'www.imena.kz'].includes(referrer)
+    ? referrer
+    : '';
+  const path = attribution?.landingPath;
+  const landing = typeof path === 'string' && /^\/(?!\/)[a-z0-9/%._~-]*$/i.test(path)
+    ? path.slice(0, 250)
+    : '';
+  const source = utmFields.UTM_SOURCE || externalHost;
+
+  return {
+    ...utmFields,
+    SOURCE_DESCRIPTION: [
+      `Заявка через imena.kz. Услуга: ${service || 'Консультация'}`,
+      source ? `Источник перехода: ${source}` : '',
+      landing ? `Страница входа: ${landing}` : ''
+    ].filter(Boolean).join('\n')
+  };
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -50,7 +83,7 @@ module.exports = async function handler(req, res) {
       COMPANY_TITLE: company,
       PHONE: [{ VALUE: phone, VALUE_TYPE: 'WORK' }],
       SOURCE_ID: 'WEB',
-      SOURCE_DESCRIPTION: `Заявка через imena.kz. Услуга: ${service || 'Консультация'}`,
+      ...getAttributionFields(body.attribution, service),
       OPENED: 'N'
     };
     const response = await fetch(`${webhook}/crm.lead.add.json`, {

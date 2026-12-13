@@ -79,10 +79,11 @@ leadForm.addEventListener('submit', async (event) => {
   formNote.style.color = '#d8ff00';
 
   try {
+    const lead = Object.fromEntries(new FormData(leadForm));
     const response = await fetch('/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(leadForm)))
+      body: JSON.stringify({ ...lead, attribution: window.imenaLeadAttribution })
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.message || 'Не удалось отправить заявку.');
