@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
     if (!name || !phone || !['on', 'yes'].includes(consent)) {
       return reply(res, 400, { ok: false, message: 'Заполните имя, телефон и подтвердите согласие.' });
     }
-    if (isAssessment && (!assessment || !Number.isInteger(assessmentScore) || assessmentScore < 0 || assessmentScore > 100 || !assessmentLevel || !assessmentRecommendation || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || assessmentAnswers.length !== 42)) {
+    if (isAssessment && (!assessment || !Number.isInteger(assessmentScore) || assessmentScore < 0 || assessmentScore > 100 || !assessmentLevel || !assessmentRecommendation || (!email || email.indexOf('@') < 1 || email.lastIndexOf('.') < email.indexOf('@') + 2 || email.lastIndexOf('.') === email.length - 1 || email.includes(' ')) || assessmentAnswers.length !== 42)) {
       return reply(res, 400, { ok: false, message: 'Проверьте e-mail и завершите диагностику перед отправкой.' });
     }
 
