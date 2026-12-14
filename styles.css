@@ -1146,3 +1146,28 @@ footer > .footer-contacts span { overflow-wrap: anywhere; }
   .assessment-result-heading { align-items: flex-start; flex-direction: column-reverse; gap: 10px; }
   .assessment-score strong { font-size: 54px; }
 }
+
+
+/* Standalone maturity assessment */
+.digital-assessment-teaser { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:clamp(36px,6vw,70px) var(--pad); color:#fff; background:linear-gradient(125deg,#052b47,#07567c 70%,#0080ad); }
+.digital-assessment-teaser > div { max-width:900px; }
+.digital-assessment-teaser .eyebrow { color:#79e0ff; }
+.digital-assessment-teaser h2 { margin:0 0 14px; font-size:clamp(30px,4.2vw,52px); line-height:1.04; letter-spacing:-.05em; }
+.digital-assessment-teaser p:not(.eyebrow) { max-width:780px; color:rgba(255,255,255,.84); line-height:1.6; }
+.digital-assessment-teaser .button { flex:0 0 auto; color:#052b47!important; background:#d8ff00!important; }
+.assessment-page-hero { padding:clamp(72px,10vw,128px) var(--pad) clamp(54px,7vw,86px); }
+.assessment-page-hero > * { max-width:1000px; }
+.assessment-page-hero h1 { margin:16px 0; font-size:clamp(42px,7vw,84px); line-height:.98; letter-spacing:-.06em; }
+.assessment-page-hero > p:not(.eyebrow) { max-width:850px; color:rgba(255,255,255,.82); font-size:clamp(17px,1.8vw,21px); line-height:1.6; }
+.assessment-page-facts { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 30px; }
+.assessment-page-facts span { padding:9px 13px; color:#c9f3ff; border:1px solid rgba(201,243,255,.32); border-radius:999px; font-size:13px; font-weight:700; }
+.assessment-show-result-wrap { margin:28px 0; padding:24px; text-align:center; background:#fff; border:1px solid #dce7eb; border-radius:16px; }
+.assessment-show-result-wrap .assessment-form-note { color:#71838b; }
+.assessment-gate[hidden] { display:none; }
+.assessment-form-note[data-state="error"] { color:#ffb4a9; }
+.assessment-form-note[data-state="email-warning"] { color:#ffe29a; }
+.assessment-form-note[data-state="success"] { color:#baffc4; }
+@media (max-width:760px) {
+  .digital-assessment-teaser { align-items:flex-start; flex-direction:column; }
+  .digital-assessment-teaser .button { width:100%; text-align:center; }
+}
