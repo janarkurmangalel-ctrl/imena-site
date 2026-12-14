@@ -37,13 +37,37 @@ module.exports = async function handler(req, res) {
     const phone = clean(body.phone, 50);
     const service = clean(body.service, 180);
     const consent = clean(body.consent, 10);
+    const assessment = body.assessment && typeof body.assessment === 'object' ? body.assessment : null;
+    const assessmentScore = Number(assessment?.score);
+    const assessmentLevel = clean(assessment?.level, 80);
+    const assessmentPriorities = clean(assessment?.priorities, 700);
+    const assessmentAnswers = Array.isArray(assessment?.answers)
+      ? assessment.answers.slice(0, 42).map((item) => clean(item, 220)).filter(Boolean)
+      : [];
+    const isAssessment = service === 'Диагностика зрелости бизнеса: люди, процессы, технологии и ИИ';
 
-    if (!name || !surname || !phone || !['on', 'yes'].includes(consent)) {
-      return reply(res, 400, { ok: false, message: 'Заполните имя, фамилию, телефон и подтвердите согласие.' });
+    if (!name || !phone || !['on', 'yes'].includes(consent)) {
+      return reply(res, 400, { ok: false, message: 'Заполните имя, телефон и подтвердите согласие.' });
+    }
+    if (isAssessment && (!assessment || !Number.isInteger(assessmentScore) || assessmentScore < 0 || assessmentScore > 100 || !assessmentLevel || assessmentAnswers.length !== 42)) {
+      return reply(res, 400, { ok: false, message: 'Завершите диагностику и отправьте все ответы.' });
     }
 
+    const assessmentComment = isAssessment
+      ? [
+          'ДИАГНОСТИКА ЗРЕЛОСТИ БИЗНЕСА',
+          `Итог: ${assessmentScore}/100 — ${assessmentLevel}`,
+          `Приоритетные направления: ${assessmentPriorities || 'не определены'}`,
+          'Критерии (выполняется / пока нет):',
+          ...assessmentAnswers.map((item) => `• ${item}`)
+        ].join('\\n').slice(0, 6000)
+      : '';
+    const leadTitle = isAssessment
+      ? `Диагностика зрелости: ${company || name} — ${assessmentScore}/100`
+      : `Заявка с сайта ИМЕНА: ${service || 'Консультация'}`;
+
     const fields = {
-      TITLE: `Заявка с сайта ИМЕНА: ${service || 'Консультация'}`,
+      TITLE: leadTitle.slice(0, 200),
       NAME: name,
       LAST_NAME: surname,
       POST: position,
@@ -51,6 +75,7 @@ module.exports = async function handler(req, res) {
       PHONE: [{ VALUE: phone, VALUE_TYPE: 'WORK' }],
       SOURCE_ID: 'WEB',
       SOURCE_DESCRIPTION: `Заявка через imena.kz. Услуга: ${service || 'Консультация'}`,
+      ...(assessmentComment ? { COMMENTS: assessmentComment } : {}),
       OPENED: 'N'
     };
     const response = await fetch(`${webhook}/crm.lead.add.json`, {
