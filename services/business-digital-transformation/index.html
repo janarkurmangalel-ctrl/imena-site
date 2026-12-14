@@ -27,7 +27,7 @@
       <p class="eyebrow">ЦИФРОВАЯ ТРАНСФОРМАЦИЯ · BITRIX24 · ИМЕНА</p>
       <h1>Заявки не теряются. Процессы под контролем.</h1>
       <p class="hero-lead">«ИМЕНА» настраивает Bitrix24 под процессы компании: CRM, продажи, задачи, коммуникации и автоматизация в одной системе. Начинаем с бизнес-задачи, помогаем выбрать нужные инструменты и внедрить их в работу команды.</p>
-      <div class="hero-actions"><a class="button" href="../../?request=1&service=%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0#contact">Записаться на консультацию</a><a class="text-link" href="https://wa.me/77754113033" target="_blank" rel="noreferrer">Связаться с нами <span>↗</span></a></div>
+      <div class="hero-actions"><a class="button" href="../../?request=1&service=%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0#contact">Записаться на консультацию</a><a class="button assessment-hero-link" href="#digital-assessment">Оценить зрелость бизнеса</a><a class="text-link" href="https://wa.me/77754113033" target="_blank" rel="noreferrer">Связаться с нами <span>↗</span></a></div>
       <p class="service-page-price">Диагностика → проектирование → настройка Bitrix24 → внедрение в работу команды</p>
     </section>
 
@@ -55,6 +55,50 @@
         </aside>
       </div>
       <p class="bitrix-promo-terms">* Акция действует с 1 по 31 декабря 2026 года в Казахстане и Кыргызстане для порталов в доменной зоне .KZ. Условия зависят от тарифа и сценария покупки; скидки не суммируются, есть исключения. Стоимость настройки и внедрения «ИМЕНА» рассчитывается отдельно.</p>
+    </section>
+
+    <section class="digital-assessment" id="digital-assessment" aria-labelledby="digital-assessment-title">
+      <div class="digital-assessment-inner">
+        <p class="eyebrow">ДИАГНОСТИКА «ИМЕНА» · 5 НАПРАВЛЕНИЙ</p>
+        <h2 id="digital-assessment-title">Оцените зрелость бизнеса: от людей и процессов до ИИ</h2>
+        <p class="assessment-intro">42 критерия помогут увидеть, что уже работает как система, где компания теряет эффективность и какой следующий шаг даст наибольший эффект. Отмечайте только те пункты, которые стабильно выполняются на практике.</p>
+        <div class="assessment-benefits"><span>Стратегия и оргструктура</span><span>HR и человеческий потенциал</span><span>Процессы и Bitrix24</span><span>Данные, автоматизация и ИИ</span><span>Изменения и эффективность</span></div>
+
+        <div class="assessment-progress-card">
+          <div class="assessment-progress-label"><span>Прогресс диагностики</span><strong id="assessment-progress-count">0 из 42</strong></div>
+          <progress id="assessment-progress" max="42" value="0" aria-label="Отмечено выполненных критериев"></progress>
+          <p>Пройдите блоки в удобном темпе. Неотмеченный пункт считается зоной для проверки.</p>
+        </div>
+
+        <div class="assessment-principles" id="assessment-principles"></div>
+
+        <section class="assessment-gate" aria-labelledby="assessment-gate-title">
+          <p class="assessment-kicker">ИТОГ И СЛЕДУЮЩИЙ ШАГ</p>
+          <h3 id="assessment-gate-title">Получите уровень зрелости и персональные рекомендации</h3>
+          <p>Оставьте контакты — после отправки покажем результат диагностики и приоритетные направления развития. Жанара сможет связаться с вами, чтобы обсудить решение и встречу.</p>
+          <form id="assessment-lead-form">
+            <div class="assessment-form-grid">
+              <label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="100"></label>
+              <label>Компания<input name="company" autocomplete="organization" required maxlength="150"></label>
+              <label>Должность<input name="position" autocomplete="organization-title" maxlength="150"></label>
+              <label>Телефон для связи<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required maxlength="50"></label>
+            </div>
+            <label class="assessment-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных и связь по результатам диагностики.</span></label>
+            <button class="button assessment-submit" type="submit">Получить мой результат</button>
+            <p class="assessment-form-note" id="assessment-form-note" role="status" aria-live="polite">Результат самооценки ориентировочный и не заменяет аудит компании.</p>
+          </form>
+        </section>
+
+        <section class="assessment-result" id="assessment-result" aria-live="polite" hidden>
+          <p class="assessment-kicker">ВАШ РЕЗУЛЬТАТ</p>
+          <div class="assessment-result-heading"><div><h3 id="assessment-result-level"></h3><p id="assessment-result-description"></p></div><div class="assessment-score"><strong id="assessment-result-score"></strong><span>из 100</span></div></div>
+          <h4>Направления, где сейчас больше всего возможностей для роста</h4>
+          <div class="assessment-priority-list" id="assessment-priorities"></div>
+          <div class="assessment-next-step"><strong>Рекомендуемый следующий шаг</strong><p id="assessment-recommendation"></p></div>
+          <p class="assessment-followup">Заявка отправлена. Жанара свяжется с вами, чтобы разобрать результат и обсудить удобный формат встречи.</p>
+          <a class="button assessment-whatsapp" href="https://wa.me/77754113033?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%AF%20%D0%BF%D1%80%D0%BE%D1%88%D0%B5%D0%BB(%D0%BB%D0%B0)%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83%20%D0%B7%D1%80%D0%B5%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82." target="_blank" rel="noreferrer">Обсудить результат в WhatsApp ↗</a>
+        </section>
+      </div>
     </section>
 
     <section class="service-page-section section-light digital-explainer">
@@ -192,5 +236,6 @@
     <div><a href="tel:+77754113033">+7 775 411 30 33</a><a href="mailto:zhanara@imena.kz">zhanara@imena.kz</a><a href="https://instagram.com/imena.kz" target="_blank" rel="noreferrer">Instagram</a></div>
   </footer>
   <a class="whatsapp-float" href="https://wa.me/77754113033" target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp"><span class="whatsapp-float-icon" aria-hidden="true">💬</span><span>Написать в WhatsApp</span></a>
+  <script src="./assessment.js" defer></script>
 </body>
 </html>
