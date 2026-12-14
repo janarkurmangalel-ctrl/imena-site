@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оценка зрелости бизнеса: люди, процессы, ИИ — ИМЕНА</title>
+  <meta name="description" content="Пройдите бесплатную диагностику зрелости бизнеса по 42 критериям: стратегия, оргструктура, HR, процессы, Bitrix24, данные, автоматизация и ИИ. Получите результат и рекомендации.">
+  <link rel="canonical" href="https://imena.kz/assessment/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KZ">
+  <meta property="og:title" content="Оценка зрелости бизнеса — ИМЕНА">
+  <meta property="og:description" content="42 критерия по 5 направлениям. Узнайте текущий уровень бизнеса и возможные следующие шаги.">
+  <meta property="og:url" content="https://imena.kz/assessment/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="digital-assessment-page">
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="ИМЕНА — главная"><span>ИМЕНА</span><i></i></a>
+    <nav aria-label="Основная навигация"><a href="../#services">Услуги</a><a href="../services/business-digital-transformation/">Цифровая трансформация</a><a href="#assessment-lead-gate">Получить разбор</a></nav>
+    <div class="header-actions"><a class="button button-small" href="#digital-assessment">Пройти диагностику</a></div>
+  </header>
+
+  <main>
+    <section class="assessment-page-hero section-dark">
+      <p class="eyebrow">ДИАГНОСТИКА ЗРЕЛОСТИ БИЗНЕСА · ИМЕНА</p>
+      <h1>Проверьте, насколько бизнес готов к следующему этапу роста</h1>
+      <p>Оцените не только технологии. Чек-лист охватывает стратегию и оргструктуру, HR и человеческий потенциал, процессы, Bitrix24, данные, автоматизацию, ИИ и управление изменениями.</p>
+      <div class="assessment-page-facts"><span>5 направлений</span><span>42 критерия</span><span>Результат сразу на экране</span></div>
+      <a class="button" href="#digital-assessment">Начать оценку зрелости ↓</a>
+    </section>
+
+    <section class="digital-assessment" id="digital-assessment" aria-labelledby="digital-assessment-title">
+      <div class="digital-assessment-inner">
+        <p class="eyebrow">42 ПРАКТИКИ · ОТМЕТЬТЕ ТО, ЧТО УЖЕ РАБОТАЕТ СТАБИЛЬНО</p>
+        <h2 id="digital-assessment-title">Оценка зрелости компании</h2>
+        <p class="assessment-intro">Каждый отмеченный критерий даёт один балл. В конце вы сразу увидите общий уровень, два направления с наибольшим потенциалом для роста и рекомендацию по следующему шагу. Это первичная самооценка, а не аудит.</p>
+        <div class="assessment-benefits"><span>Стратегия и оргструктура</span><span>HR и человеческий потенциал</span><span>Процессы и Bitrix24</span><span>Данные, автоматизация и ИИ</span><span>Изменения и эффективность</span></div>
+        <div class="assessment-progress-card">
+          <div class="assessment-progress-label"><span>Отмечено действующих практик</span><strong id="assessment-progress-count">0 из 42</strong></div>
+          <progress id="assessment-progress" max="42" value="0" aria-label="Отмечено действующих практик"></progress>
+          <p>Отмечайте только те пункты, которые действительно выполняются в компании на постоянной основе.</p>
+        </div>
+        <div class="assessment-principles" id="assessment-principles"></div>
+        <div class="assessment-show-result-wrap">
+          <button class="button assessment-submit" id="assessment-show-result" type="button">Показать мой результат</button>
+          <p class="assessment-form-note">Результат появится сразу. Контакты понадобятся только если вы захотите получить его по e-mail и обсудить с Жанарой.</p>
+        </div>
+
+        <section class="assessment-result" id="assessment-result" aria-live="polite" hidden>
+          <p class="assessment-kicker">ВАШ РЕЗУЛЬТАТ</p>
+          <div class="assessment-result-heading"><div><h3 id="assessment-result-level"></h3><p id="assessment-result-description"></p></div><div class="assessment-score"><strong id="assessment-result-score"></strong><span>из 100</span></div></div>
+          <h4>Направления, где сейчас больше всего возможностей для роста</h4>
+          <div class="assessment-priority-list" id="assessment-priorities"></div>
+          <div class="assessment-next-step"><strong>Рекомендуемый следующий шаг</strong><p id="assessment-recommendation"></p></div>
+          <p class="assessment-followup">Хотите получить результат на e-mail и обсудить его с экспертом? Оставьте контакты ниже. Жанара свяжется с вами и поможет определить формат работы.</p>
+        </section>
+
+        <section class="assessment-gate" id="assessment-lead-gate" aria-labelledby="assessment-gate-title" hidden>
+          <p class="assessment-kicker">ПОЛУЧИТЬ РЕЗУЛЬТАТ И ОБСУДИТЬ ЕГО</p>
+          <h3 id="assessment-gate-title">Отправим оценку на почту и свяжемся с вами</h3>
+          <p>Результат уже доступен на экране. По желанию отправьте его себе на e-mail и оставьте заявку на звонок Жанары.</p>
+          <form id="assessment-lead-form">
+            <div class="assessment-form-grid">
+              <label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="100"></label>
+              <label>Компания<input name="company" autocomplete="organization" required maxlength="150"></label>
+              <label>Должность<input name="position" autocomplete="organization-title" maxlength="150"></label>
+              <label>Телефон для звонка<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required maxlength="50"></label>
+              <label>E-mail для результата<input name="email" type="email" autocomplete="email" placeholder="name@company.kz" required maxlength="180"></label>
+            </div>
+            <label class="assessment-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных, отправку результата на указанный e-mail и звонок по итогам диагностики.</span></label>
+            <button class="button assessment-submit" type="submit">Отправить результат и запросить звонок</button>
+            <p class="assessment-form-note" id="assessment-form-note" role="status" aria-live="polite">Контакты, уровень и ответы будут переданы в CRM «ИМЕНА».</p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="../"><span>ИМЕНА</span><i></i></a>
+    <p>Соединяем сильных людей и сильный бизнес.</p>
+    <div><a href="tel:+77754113033">+7 775 411 30 33</a><a href="mailto:zhanara@imena.kz">zhanara@imena.kz</a><a href="https://instagram.com/imena.kz" target="_blank" rel="noreferrer">Instagram</a></div>
+  </footer>
+  <script src="../assets/business-maturity.js" defer></script>
+</body>
+</html>
