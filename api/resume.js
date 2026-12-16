@@ -1,4 +1,5 @@
 const fs = require('node:fs/promises');
+const { createHash, createHmac, timingSafeEqual } = require('node:crypto');
 const path = require('node:path');
 const { formidable } = require('formidable');
 const mammoth = require('mammoth');
@@ -6,6 +7,11 @@ const pdf = require('pdf-parse');
 
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = new Set(['.pdf', '.docx']);
+const TELEGRAM_EXTENSIONS = new Set([...ALLOWED_EXTENSIONS, '.doc', '.rtf', '.jpg', '.jpeg', '.png', '.webp']);
+const TELEGRAM_ORIGIN = 'IMENA_TELEGRAM';
+const TELEGRAM_FIELDS = {
+  first_name: 'имя', last_name: 'фамилия', position: 'должность', city: 'город', phone: 'телефон'
+};
 
 function reply(res, status, payload) {
   res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -207,10 +213,33 @@ function getBitrixWebhook() {
   return '';
 }
 
-async function bitrix(method, params = {}) {
-  const root = getBitrixWebhook();
+function isAuthenticatedTelegram(req) {
+  const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  if (!secret) return false;
+  const received = Buffer.from(String(req.headers.authorization || ''));
+  const proof = createHmac('sha256', secret).update('imena-resume-import-v1').digest('hex');
+  const expected = Buffer.from('Bearer ' + proof);
+  return received.length === expected.length && timingSafeEqual(received, expected);
+}
+
+function getTelegramBitrixWebhook() {
+  try {
+    const root = new URL(String(process.env.TELEGRAM_BITRIX_WEBHOOK || '').trim());
+    if (
+      root.protocol !== 'https:' || !/^[a-z0-9-]+\.bitrix24\.kz$/i.test(root.hostname) ||
+      root.port || root.username || root.password || root.search || root.hash ||
+      !/^\/rest\/\d+\/[a-z0-9_-]+\/?$/i.test(root.pathname)
+    ) return '';
+    return root.href.replace(/\/+$/, '');
+  } catch {
+    return '';
+  }
+}
+
+async function callBitrix(root, method, params = {}) {
   const response = await fetch(`${root}/${method}.json`, {
     method: 'POST',
+    redirect: 'error',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params)
   });
@@ -219,6 +248,10 @@ async function bitrix(method, params = {}) {
     throw new Error(`BITRIX_ERROR ${method}: ${payload.error_description || payload.error || response.status}`);
   }
   return payload.result;
+}
+
+function bitrix(method, params = {}) {
+  return callBitrix(getBitrixWebhook(), method, params);
 }
 
 function findField(fields, matcher, requiredType) {
@@ -243,22 +276,24 @@ function findCustomField(fields, matcher, allowedTypes = []) {
   return '';
 }
 
-async function getContactConfiguration() {
+async function getContactConfiguration(request = bitrix, useLegacyFields = true) {
   const [statusRows, fieldResult] = await Promise.all([
-    bitrix('crm.status.list', { filter: { ENTITY_ID: 'CONTACT_TYPE' } }),
-    bitrix('crm.item.fields', { entityTypeId: 3, useOriginalUfNames: 'Y' })
+    request('crm.status.list', { filter: { ENTITY_ID: 'CONTACT_TYPE' } }),
+    request('crm.item.fields', { entityTypeId: 3, useOriginalUfNames: 'Y' })
   ]);
 
   const candidate = (statusRows || []).find((row) => normalized(row.NAME) === 'кандидат');
   if (!candidate) throw new Error('CANDIDATE_TYPE_NOT_FOUND');
 
   const fields = fieldResult.fields || fieldResult;
-  const cityField = findField(fields, (label) => label.includes('город')) || 'UF_CRM_1782804573';
+  const exactCity = useLegacyFields ? '' : findField(fields, (label) => label === 'город');
+  const cityField = exactCity || findField(fields, (label) => label.includes('город')) ||
+    (useLegacyFields ? 'UF_CRM_1782804573' : '');
   const cityFieldType = fields[cityField]?.type || '';
   let cityItems = fields[cityField]?.items || [];
 
-  if (!cityItems.length) {
-    const legacyFields = await bitrix('crm.contact.userfield.list', {
+  if (cityField && !cityItems.length && (useLegacyFields || cityFieldType === 'enumeration')) {
+    const legacyFields = await request('crm.contact.userfield.list', {
       filter: { FIELD_NAME: cityField }
     });
     const legacyCity = (legacyFields || []).find((field) => field.FIELD_NAME === cityField);
@@ -289,14 +324,14 @@ async function getContactConfiguration() {
   };
 }
 
-async function findDuplicate(phone, email) {
+async function findDuplicate(phone, email, request = bitrix) {
   const checks = [];
   if (phone) checks.push(['PHONE', phone]);
   if (email) checks.push(['EMAIL', email]);
 
   for (const [type, value] of checks) {
     try {
-      const result = await bitrix('crm.duplicate.findbycomm', {
+      const result = await request('crm.duplicate.findbycomm', {
         entity_type: 'CONTACT',
         type,
         values: [value]
@@ -415,8 +450,8 @@ async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz
   return { id: duplicateId, action: 'updated' };
 }
 
-async function verifyCandidateType(contactId, expectedTypeId) {
-  const result = await bitrix('crm.item.get', {
+async function verifyCandidateType(contactId, expectedTypeId, request = bitrix) {
+  const result = await request('crm.item.get', {
     entityTypeId: 3,
     id: contactId,
     useOriginalUfNames: 'Y'
@@ -426,13 +461,118 @@ async function verifyCandidateType(contactId, expectedTypeId) {
   }
 }
 
+function timelineHasFile(comment) {
+  return Object.values(comment?.FILES || {}).some((file) => Number(file?.id) > 0);
+}
+
+async function ensureTelegramAttachment(request, contactId, filename, buffer, fingerprint, source) {
+  const marker = 'Telegram ID файла: ' + fingerprint;
+  const filter = { ENTITY_ID: contactId, ENTITY_TYPE: 'contact' };
+  try {
+    for (let start = 0; ; start += 50) {
+      const comments = await request('crm.timeline.comment.list', {
+        filter, select: ['ID', 'COMMENT'], order: { ID: 'DESC' }, start
+      });
+      if (!Array.isArray(comments)) throw new Error('CONTACT_TIMELINE_UNAVAILABLE');
+      if (comments.some((comment) => String(comment.COMMENT || '').endsWith(marker) && timelineHasFile(comment))) return;
+      if (comments.length < 50) break;
+    }
+
+    const commentId = Number(await request('crm.timeline.comment.add', {
+      fields: {
+        ...filter,
+        COMMENT: 'Резюме прикреплено. Источник: ' + source + '\n' + marker,
+        FILES: [[filename, buffer.toString('base64')]]
+      }
+    }));
+    if (!commentId) throw new Error('CONTACT_TIMELINE_UNAVAILABLE');
+    if (!timelineHasFile(await request('crm.timeline.comment.get', { id: commentId }))) {
+      throw new Error('CONTACT_FILE_NOT_CONFIRMED');
+    }
+  } catch {
+    const error = new Error('BITRIX_COMMENT_ERROR');
+    error.contactId = contactId;
+    throw error;
+  }
+}
+
+async function saveTelegramCandidate(request, data, filename, buffer, source) {
+  const fingerprint = createHash('sha256').update(buffer).digest('hex');
+  const origin = { originatorId: TELEGRAM_ORIGIN, originId: fingerprint };
+  const config = await getContactConfiguration(request, false);
+  const result = await request('crm.item.list', {
+    entityTypeId: 3,
+    filter: { '=originatorId': origin.originatorId, '=originId': origin.originId },
+    select: ['id', 'typeId']
+  });
+  const previous = result.items?.find((item) => String(item.typeId) === String(config.typeId));
+  const duplicateId = Number(previous?.id) || await findDuplicate(data.phone, data.email, request);
+  const current = duplicateId
+    ? (await request('crm.item.get', { entityTypeId: 3, id: duplicateId, useOriginalUfNames: 'Y' })).item
+    : null;
+  const candidateId = String(current?.typeId || '') === String(config.typeId) ? Number(current.id) : 0;
+
+  const missingFields = Object.keys(TELEGRAM_FIELDS).filter((name) => !data[name]);
+  const fields = Object.fromEntries(Object.entries({
+    name: data.first_name,
+    lastName: data.last_name,
+    secondName: data.middle_name,
+    post: data.position
+  }).filter(([, value]) => Boolean(value)));
+  if (config.companyField && data.company) fields[config.companyField] = data.company;
+  if (config.educationField && data.education) fields[config.educationField] = data.education;
+  const cityValue = config.cityFieldType === 'enumeration' ? config.cityOptions[normalized(data.city)] : data.city;
+  if (config.cityField && cityValue) fields[config.cityField] = cityValue;
+  const unmappedCity = Boolean(data.city && (!config.cityField || !cityValue));
+
+  const existing = Object.values(current?.fm || {});
+  const additions = multifields({
+    phone: existing.some((row) => row.typeId === 'PHONE' && normalized(row.value) === normalized(data.phone)) ? '' : data.phone,
+    email: existing.some((row) => row.typeId === 'EMAIL' && normalized(row.value) === normalized(data.email)) ? '' : data.email
+  });
+  if (Object.keys(additions).length) fields.fm = additions;
+
+  const notes = ['Резюме из Telegram.'];
+  if (missingFields.length) notes.push('Проверить поля: ' + missingFields.map((key) => TELEGRAM_FIELDS[key]).join(', ') + '.');
+  if (unmappedCity) notes.push('Город из резюме: ' + data.city + '.');
+  const note = notes.join(' ');
+  let id = candidateId;
+
+  if (id) {
+    if (Object.keys(fields).length) {
+      await request('crm.item.update', { entityTypeId: 3, id, useOriginalUfNames: 'Y', fields });
+    }
+  } else {
+    const created = await request('crm.item.add', {
+      entityTypeId: 3,
+      useOriginalUfNames: 'Y',
+      fields: {
+        ...fields, ...origin,
+        name: fields.name || 'Кандидат из Telegram',
+        typeId: config.typeId,
+        opened: 'N',
+        sourceDescription: note
+      }
+    });
+    id = Number(created.item?.id);
+    if (!id) throw new Error('CONTACT_CREATE_FAILED');
+    await verifyCandidateType(id, config.typeId, request);
+  }
+
+  await ensureTelegramAttachment(request, id, filename, buffer, fingerprint, [source, note].join(' '));
+  return { id, action: candidateId ? 'updated' : 'created', needsReview: Boolean(missingFields.length || unmappedCity) };
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return reply(res, 405, { ok: false, message: 'Метод не поддерживается.' });
   }
 
-  if (!getBitrixWebhook()) {
+  const telegramPortalConfigured = process.env.TELEGRAM_BITRIX_WEBHOOK !== undefined;
+  const telegramRoute = telegramPortalConfigured && isAuthenticatedTelegram(req);
+  const webhook = telegramRoute ? getTelegramBitrixWebhook() : getBitrixWebhook();
+  if (!webhook) {
     return reply(res, 503, { ok: false, message: 'Интеграция ещё настраивается.' });
   }
 
@@ -442,7 +582,8 @@ module.exports = async function handler(req, res) {
       maxFileSize: MAX_FILE_SIZE,
       maxFiles: 1,
       allowEmptyFiles: false,
-      filter: ({ originalFilename }) => ALLOWED_EXTENSIONS.has(path.extname(originalFilename || '').toLowerCase())
+      filter: ({ originalFilename }) => (telegramRoute ? TELEGRAM_EXTENSIONS : ALLOWED_EXTENSIONS)
+        .has(path.extname(originalFilename || '').toLowerCase())
     });
     const [fields, files] = await form.parse(req);
     if (clean(fields.website?.[0] || fields.website)) return reply(res, 200, { ok: true });
@@ -455,13 +596,16 @@ module.exports = async function handler(req, res) {
 
     const fieldValue = (name) => clean(fields[name]?.[0] || fields[name]);
     const telegramImport = fieldValue('telegram_import') === 'yes';
+    if (telegramPortalConfigured && telegramImport && !telegramRoute) {
+      return reply(res, 401, { ok: false, message: 'Не удалось подтвердить отправителя Telegram.' });
+    }
     let buffer;
     let text = '';
 
     try {
       ({ buffer, text } = await extractText(uploadedFile));
     } catch (error) {
-      if (!telegramImport) throw error;
+      if (!telegramImport && !telegramRoute) throw error;
       buffer = await fs.readFile(uploadedFile.filepath);
       console.warn('telegram resume text extraction failed', {
         extension: path.extname(uploadedFile.originalFilename || '').toLowerCase(),
@@ -477,7 +621,7 @@ module.exports = async function handler(req, res) {
         textLength: clean(text).length,
         telegramImport
       });
-      if (!telegramImport || !hasManualTelegramFields) {
+      if (!telegramRoute && (!telegramImport || !hasManualTelegramFields)) {
         const message = telegramImport
           ? 'Не удалось прочитать текст резюме. Повторите отправку с подписью: Имя; Фамилия; Должность; Город; Телефон.'
           : 'Не удалось прочитать текст резюме. Загрузите PDF с текстом или файл DOCX.';
@@ -511,6 +655,19 @@ module.exports = async function handler(req, res) {
         data,
         missingFields,
         detectedFields: Object.keys(data).filter((key) => Boolean(data[key]))
+      });
+    }
+
+    if (telegramRoute) {
+      const request = (method, params) => callBitrix(webhook, method, params);
+      const source = fieldValue('source') || 'Telegram';
+      const result = await saveTelegramCandidate(request, data, uploadedFile.originalFilename, buffer, source);
+      return reply(res, 200, {
+        ok: true,
+        contactId: result.id,
+        action: result.action,
+        detectedFields: Object.keys(data).filter((key) => Boolean(data[key])),
+        needsReview: result.needsReview
       });
     }
 
@@ -557,7 +714,8 @@ module.exports = async function handler(req, res) {
       detectedFields: Object.keys(data).filter((key) => Boolean(data[key]))
     });
   } catch (error) {
-    console.error('resume upload failed', String(error.message || error));
+    if (telegramRoute) console.error('Telegram CRM write failed', { kind: error.name, contactId: error.contactId || null });
+    else console.error('resume upload failed', String(error.message || error));
     const errorText = String(error.message || error);
     const commentFailure = errorText.includes('BITRIX_COMMENT_ERROR');
     const userMessage = commentFailure

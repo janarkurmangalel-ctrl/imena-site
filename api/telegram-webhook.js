@@ -1,7 +1,9 @@
 const path = require('node:path');
+const { createHmac } = require('node:crypto');
 
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = new Set(['.pdf', '.docx']);
+const TELEGRAM_EXTENSIONS = new Set([...ALLOWED_EXTENSIONS, '.doc', '.rtf', '.jpg', '.jpeg', '.png', '.webp']);
 const TELEGRAM_API = 'https://api.telegram.org';
 
 function reply(res, status, payload = { ok: true }) {
@@ -83,7 +85,9 @@ function instructions() {
   return [
     'Резюме в базу «Имена»',
     '',
-    'Перешлите сообщение с резюме или отправьте файл PDF/DOCX — бот автоматически передаст его в Bitrix.',
+    process.env.TELEGRAM_BITRIX_WEBHOOK
+      ? 'Отправьте резюме файлом или фото. Бот передаст его в Битрикс24 и заполнит данные, которые удалось прочитать.'
+      : 'Перешлите сообщение с резюме или отправьте файл PDF/DOCX — бот автоматически передаст его в Bitrix.',
     'Если данные не распознаются, добавьте подпись:',
     'Имя; Фамилия; Должность; Город; Телефон',
     '',
@@ -96,8 +100,11 @@ async function handleDocument(message) {
   const filename = clean(document.file_name, 180) || 'resume.pdf';
   const extension = path.extname(filename).toLowerCase();
 
-  if (!ALLOWED_EXTENSIONS.has(extension)) {
-    return sendMessage(chatId, 'Отправьте резюме в формате PDF или DOCX.');
+  const extensions = process.env.TELEGRAM_BITRIX_WEBHOOK ? TELEGRAM_EXTENSIONS : ALLOWED_EXTENSIONS;
+  if (!extensions.has(extension)) {
+    return sendMessage(chatId, process.env.TELEGRAM_BITRIX_WEBHOOK
+      ? 'Отправьте резюме файлом PDF, Word, RTF или изображением.'
+      : 'Отправьте резюме в формате PDF или DOCX.');
   }
   if (Number(document.file_size || 0) > MAX_FILE_SIZE) {
     return sendMessage(chatId, 'Файл слишком большой. Максимальный размер — 4 МБ.');
@@ -159,9 +166,15 @@ async function submitResume(callback) {
   form.set('source', `${telegramSource}; согласие кандидата подтверждено до загрузки`);
   form.set('resume', new Blob([buffer]), filename);
 
-  const siteRoot = String(process.env.PUBLIC_SITE_URL || 'https://imena.kz').replace(/\/+$/, '');
-  const response = await fetch(`${siteRoot}/api/resume`, {
+  const siteRoot = new URL(process.env.PUBLIC_SITE_URL || 'https://imena.kz');
+  if (siteRoot.protocol !== 'https:' || siteRoot.username || siteRoot.password) throw new Error('INVALID_SITE_URL');
+  if (siteRoot.hostname === 'www.imena.kz') siteRoot.hostname = 'imena.kz';
+  const proof = createHmac('sha256', process.env.TELEGRAM_WEBHOOK_SECRET)
+    .update('imena-resume-import-v1').digest('hex');
+  const response = await fetch(new URL('/api/resume', siteRoot), {
     method: 'POST',
+    redirect: 'error',
+    headers: { Authorization: 'Bearer ' + proof },
     body: form
   });
   const result = await response.json().catch(() => ({}));
@@ -188,8 +201,9 @@ async function submitResume(callback) {
   return editMessage(chatId, messageId, [
     'Готово! Резюме отправлено в Bitrix.',
     `Карточка кандидата ${action}: №${result.contactId}`,
-    detected.length ? `Распознаны поля: ${detected.join(', ')}.` : 'Проверьте данные в карточке кандидата.'
-  ].join('\n'));
+    detected.length ? `Распознаны поля: ${detected.join(', ')}.` : '',
+    result.needsReview || !detected.length ? 'Файл приложен. Проверьте поля в карточке кандидата.' : ''
+  ].filter(Boolean).join('\n'));
 }
 
 async function handleCallback(callback) {
@@ -239,11 +253,16 @@ module.exports = async function handler(req, res) {
   }
 
   const update = req.body || {};
+  const chat = update.message?.chat || update.callback_query?.message?.chat;
+  if (process.env.TELEGRAM_BITRIX_WEBHOOK && chat && chat.type !== 'private') return reply(res, 200);
   try {
     if (update.callback_query) {
       await handleCallback(update.callback_query);
     } else if (update.message?.document) {
       await handleDocument(update.message);
+    } else if (process.env.TELEGRAM_BITRIX_WEBHOOK && update.message?.photo?.length) {
+      const photo = update.message.photo.at(-1);
+      await handleDocument({ ...update.message, document: { ...photo, file_name: 'resume.jpg' } });
     } else if (update.message?.text) {
       const text = clean(update.message.text);
       if (/^\/(?:start|help)(?:@\w+)?/i.test(text)) {
