@@ -46,8 +46,8 @@ h1 span, .recruiting-title h2 span { color: var(--lime); }
 .text-link { padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.5); font-size: 14px; }
 .text-link span { color: var(--lime); }
 .hero-portrait { position: relative; max-width: 540px; justify-self: end; }
-.portrait-frame { aspect-ratio: .76; overflow: hidden; border: 1px solid rgba(216,255,0,.4); border-radius: 2px; box-shadow: 0 40px 90px rgba(0,0,0,.5), 0 0 70px rgba(216,255,0,.07); }
-.portrait-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 35%; filter: saturate(.78) contrast(1.07); }
+.portrait-frame { aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid rgba(216,255,0,.4); border-radius: 2px; box-shadow: 0 40px 90px rgba(0,0,0,.5), 0 0 70px rgba(216,255,0,.07); }
+.portrait-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
 .portrait-caption { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line-dark); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .portrait-caption span { color: var(--muted); }
 .portrait-caption strong { color: var(--lime); }
