@@ -1171,3 +1171,32 @@ footer > .footer-contacts span { overflow-wrap: anywhere; }
   .digital-assessment-teaser { align-items:flex-start; flex-direction:column; }
   .digital-assessment-teaser .button { width:100%; text-align:center; }
 }
+
+
+/* Keep the founder's face in view on narrow screens. */
+@media (max-width: 580px) {
+  .hero {
+    padding-top: 88px;
+    gap: 26px;
+  }
+  .hero > .hero-portrait {
+    order: -1;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .hero .portrait-frame {
+    aspect-ratio: 4 / 4.5;
+  }
+  .hero .portrait-frame img {
+    object-fit: cover;
+    object-position: 75% 10%;
+    transform: scale(1.2);
+    transform-origin: 75% 15%;
+  }
+  .hero .portrait-caption {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+}
