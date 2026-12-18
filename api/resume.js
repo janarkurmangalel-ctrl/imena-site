@@ -202,15 +202,9 @@ function localResumeParse(text) {
   };
 }
 
+// All resume imports use the dedicated webhook for the new portal.
 function getBitrixWebhook() {
-  for (const value of [process.env.BITRIX_WEBHOOK, process.env.BITRIX_WEBHOOK_URL]) {
-    const candidate = String(value || '').trim().replace(/\/+$/, '');
-    try {
-      const parsed = new URL(candidate);
-      if (parsed.protocol === 'https:' && parsed.hostname) return candidate;
-    } catch {}
-  }
-  return '';
+  return getResumeBitrixWebhook();
 }
 
 function isAuthenticatedTelegram(req) {
@@ -222,11 +216,11 @@ function isAuthenticatedTelegram(req) {
   return received.length === expected.length && timingSafeEqual(received, expected);
 }
 
-function getTelegramBitrixWebhook() {
+function getResumeBitrixWebhook() {
   try {
     const root = new URL(String(process.env.TELEGRAM_BITRIX_WEBHOOK || '').trim());
     if (
-      root.protocol !== 'https:' || !/^[a-z0-9-]+\.bitrix24\.kz$/i.test(root.hostname) ||
+      root.protocol !== 'https:' || root.hostname.toLowerCase() !== 'imena1.bitrix24.kz' ||
       root.port || root.username || root.password || root.search || root.hash ||
       !/^\/rest\/\d+\/[a-z0-9_-]+\/?$/i.test(root.pathname)
     ) return '';
@@ -601,6 +595,10 @@ async function saveTelegramCandidate(request, data, filename, buffer, source) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method === 'GET') {
+    const configured = Boolean(getResumeBitrixWebhook());
+    return reply(res, configured ? 200 : 503, { ok: configured, portal: configured ? 'imena1.bitrix24.kz' : null });
+  }
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return reply(res, 405, { ok: false, message: 'Метод не поддерживается.' });
@@ -608,7 +606,7 @@ module.exports = async function handler(req, res) {
 
   const telegramPortalConfigured = process.env.TELEGRAM_BITRIX_WEBHOOK !== undefined;
   const telegramRoute = telegramPortalConfigured && isAuthenticatedTelegram(req);
-  const webhook = telegramRoute ? getTelegramBitrixWebhook() : getBitrixWebhook();
+  const webhook = getResumeBitrixWebhook();
   if (!webhook) {
     return reply(res, 503, { ok: false, message: 'Интеграция ещё настраивается.' });
   }
