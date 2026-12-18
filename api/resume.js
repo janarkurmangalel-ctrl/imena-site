@@ -401,6 +401,32 @@ async function verifyResumeFields(request, id, config, expected) {
   }
 }
 
+async function notifyResumeReceived(request, contactId, data, source) {
+  try {
+    const webhook = getResumeBitrixWebhook();
+    const owner = Number(webhook.match(/\/rest\/(\d+)\//)?.[1] || 0);
+    const configured = String(process.env.BITRIX_NOTIFY_USER_ID || '').trim();
+    const recipient = configured ? Number(configured) : owner;
+    if (!Number.isSafeInteger(recipient) || recipient < 1) throw new Error('INVALID_RECIPIENT');
+    const plain = (value) => clean(value, 120).replace(/[\[\]]/g, '');
+    const name = [data.last_name, data.first_name, data.middle_name].map(plain).filter(Boolean).join(' ') || 'Кандидат';
+    const details = [
+      '[B]Новое резюме в базе ИМЕНА[/B]',
+      'Кандидат — ' + name,
+      data.position ? 'Должность — ' + plain(data.position) : '',
+      data.city ? 'Город — ' + plain(data.city) : '',
+      'Источник — ' + plain(source),
+      '[URL=https://imena1.bitrix24.kz/crm/contact/details/' + Number(contactId) + '/]Открыть карточку кандидата[/URL]'
+    ].filter(Boolean).join('\n');
+    const sent = await request('im.notify.system.add', { USER_ID: recipient, MESSAGE: details });
+    if (!sent) throw new Error('NOTIFICATION_NOT_SENT');
+    return true;
+  } catch {
+    console.warn('resume notification failed', { contactId: Number(contactId) });
+    return false;
+  }
+}
+
 async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz') {
   const config = await getContactConfiguration();
   let duplicateId = await findDuplicate(data.phone, data.email);
@@ -451,6 +477,7 @@ async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz
     if (!createdId) throw new Error('CONTACT_CREATE_FAILED');
     await verifyCandidateType(createdId, config.typeId);
     await verifyResumeFields(bitrix, createdId, config, { post: data.position, city: fields[config.cityField] });
+    await notifyResumeReceived(bitrix, createdId, data, source);
     await addResumeTimelineComment(createdId, filename, buffer, source);
     return { id: createdId, action: 'created' };
   }
@@ -473,6 +500,7 @@ async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz
   });
   await verifyCandidateType(duplicateId, config.typeId);
   await verifyResumeFields(bitrix, duplicateId, config, { post: data.position, city: fields[config.cityField] });
+  await notifyResumeReceived(bitrix, duplicateId, data, source);
   await addResumeTimelineComment(duplicateId, filename, buffer, source);
   return { id: duplicateId, action: 'updated' };
 }
@@ -590,6 +618,7 @@ async function saveTelegramCandidate(request, data, filename, buffer, source) {
   }
 
   await verifyResumeFields(request, id, config, { post: data.position, city: cityValue });
+  await notifyResumeReceived(request, id, data, source);
   await ensureTelegramAttachment(request, id, filename, buffer, fingerprint, [source, note].join(' '));
   return { id, action: candidateId ? 'updated' : 'created', needsReview: Boolean(missingFields.length || unmappedCity) };
 }
