@@ -286,9 +286,9 @@ async function getContactConfiguration(request = bitrix, useLegacyFields = true)
   if (!candidate) throw new Error('CANDIDATE_TYPE_NOT_FOUND');
 
   const fields = fieldResult.fields || fieldResult;
-  const exactCity = useLegacyFields ? '' : findField(fields, (label) => label === 'город');
-  const cityField = exactCity || findField(fields, (label) => label.includes('город')) ||
-    (useLegacyFields ? 'UF_CRM_1782804573' : '');
+  const exactCity = findField(fields, (label) => label === 'город');
+  const cityField = exactCity || findCustomField(fields, (label) => label.includes('город')) ||
+    (useLegacyFields && fields.UF_CRM_1782804573 ? 'UF_CRM_1782804573' : '');
   const cityFieldType = fields[cityField]?.type || '';
   let cityItems = fields[cityField]?.items || [];
 
@@ -309,9 +309,15 @@ async function getContactConfiguration(request = bitrix, useLegacyFields = true)
       .filter(([label, id]) => label && id)
   );
 
+  const resumeField = findCustomField(fields, (label) => label === 'резюме', ['file']) ||
+    findCustomField(fields, (label) => label.includes('резюме'), ['file']) ||
+    (fields.UF_CRM_1782883151542?.type === 'file' ? 'UF_CRM_1782883151542' : '');
+  if (!resumeField) throw new Error('RESUME_FILE_FIELD_NOT_FOUND');
+
   return {
     typeId: candidate.STATUS_ID,
-    resumeField: findField(fields, (label) => label.includes('резюме'), 'file') || 'UF_CRM_1782883151542',
+    resumeField,
+    resumeMultiple: fields[resumeField]?.isMultiple === true || fields[resumeField]?.isMultiple === 'Y',
     cityField,
     cityFieldType,
     cityOptions,
@@ -371,6 +377,36 @@ async function addResumeTimelineComment(contactId, filename, buffer, source) {
   }
 }
 
+function resumeValue(config, filename, buffer) {
+  const file = [filename, buffer.toString('base64')];
+  return config.resumeMultiple ? [file] : file;
+}
+
+function mappedCity(config, city) {
+  if (!config.cityField || !city) return '';
+  const key = normalized(city).replace(/^г\.?\s*/, '');
+  if (['enumeration', 'list'].includes(config.cityFieldType)) {
+    return config.cityOptions[key] || '';
+  }
+  return city;
+}
+
+async function verifyResumeFields(request, id, config, expected) {
+  const result = await request('crm.item.get', { entityTypeId: 3, id, useOriginalUfNames: 'Y' });
+  const item = result.item || {};
+  const value = item[config.resumeField];
+  const hasFile = (Array.isArray(value) ? value : [value]).some((file) =>
+    Number(typeof file === 'object' && file !== null ? file.id : file) > 0
+  );
+  const matchesPosition = !expected.post || normalized(item.post) === normalized(expected.post);
+  const matchesCity = !expected.city || String(item[config.cityField] || '') === String(expected.city);
+  if (!hasFile || !matchesPosition || !matchesCity) {
+    const error = new Error('RESUME_FIELDS_NOT_CONFIRMED');
+    error.contactId = id;
+    throw error;
+  }
+}
+
 async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz') {
   const config = await getContactConfiguration();
   let duplicateId = await findDuplicate(data.phone, data.email);
@@ -401,18 +437,13 @@ async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz
     sourceDescription: data.company
       ? `Резюме загружено через ${source}. Компания по резюме: ${data.company}`
       : `Резюме загружено через ${source}`,
-    [config.resumeField]: [filename, buffer.toString('base64')]
+    [config.resumeField]: resumeValue(config, filename, buffer)
   };
 
   if (config.companyField && data.company) fields[config.companyField] = data.company;
-  if (config.cityField && data.city) {
-    const cityKey = normalized(data.city).replace(/^г\.?\s*/, '');
-    const cityEntry = Object.entries(config.cityOptions || {}).find(
-      ([label]) => label === cityKey || cityKey.includes(label) || label.includes(cityKey)
-    );
-    if (cityEntry) fields[config.cityField] = cityEntry[1];
-    else if (!['enumeration', 'list'].includes(config.cityFieldType)) fields[config.cityField] = data.city;
-  }
+  const cityValue = mappedCity(config, data.city);
+  if (cityValue) fields[config.cityField] = cityValue;
+  else if (data.city) fields.sourceDescription += ' . Город из резюме: ' + data.city;
   if (config.educationField && data.education) fields[config.educationField] = data.education;
 
   if (!duplicateId) {
@@ -425,6 +456,7 @@ async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz
     const createdId = Number(created.item?.id);
     if (!createdId) throw new Error('CONTACT_CREATE_FAILED');
     await verifyCandidateType(createdId, config.typeId);
+    await verifyResumeFields(bitrix, createdId, config, { post: data.position, city: fields[config.cityField] });
     await addResumeTimelineComment(createdId, filename, buffer, source);
     return { id: createdId, action: 'created' };
   }
@@ -446,6 +478,7 @@ async function saveCandidate(data, filename, buffer, source = 'сайт Imena.kz
     fields
   });
   await verifyCandidateType(duplicateId, config.typeId);
+  await verifyResumeFields(bitrix, duplicateId, config, { post: data.position, city: fields[config.cityField] });
   await addResumeTimelineComment(duplicateId, filename, buffer, source);
   return { id: duplicateId, action: 'updated' };
 }
@@ -507,21 +540,23 @@ async function saveTelegramCandidate(request, data, filename, buffer, source) {
   });
   const previous = result.items?.find((item) => String(item.typeId) === String(config.typeId));
   const duplicateId = Number(previous?.id) || await findDuplicate(data.phone, data.email, request);
-  const current = duplicateId
+  const matched = duplicateId
     ? (await request('crm.item.get', { entityTypeId: 3, id: duplicateId, useOriginalUfNames: 'Y' })).item
     : null;
-  const candidateId = String(current?.typeId || '') === String(config.typeId) ? Number(current.id) : 0;
+  const current = String(matched?.typeId || '') === String(config.typeId) ? matched : null;
+  const candidateId = current ? Number(current.id) : 0;
 
   const missingFields = Object.keys(TELEGRAM_FIELDS).filter((name) => !data[name]);
   const fields = Object.fromEntries(Object.entries({
     name: data.first_name,
     lastName: data.last_name,
     secondName: data.middle_name,
-    post: data.position
+    post: data.position,
+    [config.resumeField]: resumeValue(config, filename, buffer)
   }).filter(([, value]) => Boolean(value)));
   if (config.companyField && data.company) fields[config.companyField] = data.company;
   if (config.educationField && data.education) fields[config.educationField] = data.education;
-  const cityValue = config.cityFieldType === 'enumeration' ? config.cityOptions[normalized(data.city)] : data.city;
+  const cityValue = mappedCity(config, data.city);
   if (config.cityField && cityValue) fields[config.cityField] = cityValue;
   const unmappedCity = Boolean(data.city && (!config.cityField || !cityValue));
 
@@ -536,6 +571,7 @@ async function saveTelegramCandidate(request, data, filename, buffer, source) {
   if (missingFields.length) notes.push('Проверить поля: ' + missingFields.map((key) => TELEGRAM_FIELDS[key]).join(', ') + '.');
   if (unmappedCity) notes.push('Город из резюме: ' + data.city + '.');
   const note = notes.join(' ');
+  if (!current?.sourceDescription) fields.sourceDescription = note;
   let id = candidateId;
 
   if (id) {
@@ -559,6 +595,7 @@ async function saveTelegramCandidate(request, data, filename, buffer, source) {
     await verifyCandidateType(id, config.typeId, request);
   }
 
+  await verifyResumeFields(request, id, config, { post: data.position, city: cityValue });
   await ensureTelegramAttachment(request, id, filename, buffer, fingerprint, [source, note].join(' '));
   return { id, action: candidateId ? 'updated' : 'created', needsReview: Boolean(missingFields.length || unmappedCity) };
 }
@@ -718,7 +755,11 @@ module.exports = async function handler(req, res) {
     else console.error('resume upload failed', String(error.message || error));
     const errorText = String(error.message || error);
     const commentFailure = errorText.includes('BITRIX_COMMENT_ERROR');
-    const userMessage = commentFailure
+    const userMessage = errorText.includes('RESUME_FIELDS_NOT_CONFIRMED')
+      ? `Карточка №${error.contactId || ''} сохранена, но поле «Резюме», город или должность не подтверждены в Битрикс24. Проверьте карточку перед повторной загрузкой.`
+      : errorText.includes('RESUME_FILE_FIELD_NOT_FOUND')
+        ? 'В Битрикс24 не найдено файловое поле «Резюме». Проверьте настройки карточки контакта.'
+        : commentFailure
       ? `Карточка кандидата №${error.contactId || ''} сохранена, но Bitrix не прикрепил резюме к комментарию. Отправьте файл повторно, чтобы добавить вложение.`
       : errorText.includes('maxFileSize')
         ? 'Файл слишком большой. Максимальный размер — 4 МБ.'
