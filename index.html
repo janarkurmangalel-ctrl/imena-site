@@ -60,8 +60,8 @@
         <h1>Помогаем бизнесу находить сильных людей и <span>выстраивать работающий HR</span></h1>
         <p class="hero-lead">Разбираемся в задаче компании и находим, что даст результат: точный подбор, сильная структура, понятные процессы или цифровые инструменты.</p>
         <div class="hero-actions">
-          <button class="button js-open-form" type="button">Обсудить задачу</button>
-          <a class="text-link" href="#services">Выбрать решение <span>↘</span></a>
+          <button class="button js-open-form" type="button" data-service="Рекрутинг">Нанять сотрудника</button>
+          <button class="button button-ghost js-open-resume" type="button">Отправить резюме</button>
         </div>
       </div>
       <div class="hero-portrait reveal">
@@ -417,7 +417,6 @@
 
   <dialog id="lead-dialog" aria-labelledby="lead-title">
     <button class="dialog-close" type="button" aria-label="Закрыть форму">×</button>
-    <p class="eyebrow">НОВЫЙ ЛИД</p>
     <h2 id="lead-title">Оставить заявку</h2>
     <p class="dialog-intro">Заполните форму, и мы свяжемся с вами для обсуждения задачи.</p>
     <div id="bitrix-form-slot">
@@ -440,9 +439,15 @@
         </label>
         <div class="form-grid">
           <label>Имя<input name="name" autocomplete="given-name" required></label>
-          <label>Фамилия<input name="surname" autocomplete="family-name" required></label>
+          <label>Фамилия<input name="surname" autocomplete="family-name"></label>
           <label>Должность<input name="position" autocomplete="organization-title"></label>
           <label>Компания<input name="company" autocomplete="organization"></label>
+        </div>
+        <div id="recruiting-fields" hidden>
+          <div class="form-grid">
+            <label>Кого ищете?<input name="vacancy" maxlength="150" placeholder="Например, руководителя отдела продаж"></label>
+            <label>Город вакансии<input name="city" maxlength="100" placeholder="Например, Астана"></label>
+          </div>
         </div>
         <label>Номер телефона<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required></label>
         <label class="consent"><input name="consent" type="checkbox" required><span>Согласен(на) на обработку персональных данных</span></label>
@@ -457,18 +462,23 @@
     <button class="dialog-close" type="button" aria-label="Закрыть форму">×</button>
     <p class="eyebrow">БАЗА КАНДИДАТОВ</p>
     <h2 id="resume-title">Резюме в базу</h2>
-    <p class="dialog-intro">Прикрепите PDF или DOCX. Данные из резюме автоматически попадут в карточку кандидата в нашей CRM.</p>
+    <p class="dialog-intro">Загрузите резюме. Мы заполним карточку по файлу и попросим уточнить данные, если часть полей не распознается.</p>
     <form id="resume-form" enctype="multipart/form-data">
-      <div class="form-grid">
-        <label>Имя<input name="first_name" type="text" autocomplete="given-name" required></label>
-        <label>Фамилия<input name="last_name" type="text" autocomplete="family-name" required></label>
-        <label>Должность<input name="position" type="text" autocomplete="organization-title" required></label>
-        <label>Город кандидата<input name="city" type="text" autocomplete="address-level2" required></label>
-      </div>
       <label class="file-field">Добавить файл резюме
         <input name="resume" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
         <span>PDF или DOCX · не более 4 МБ</span>
       </label>
+      <details id="resume-details">
+        <summary>Уточнить данные из резюме</summary>
+        <div class="form-grid">
+          <label>Имя<input name="first_name" type="text" autocomplete="given-name"></label>
+          <label>Фамилия<input name="last_name" type="text" autocomplete="family-name"></label>
+          <label>Должность<input name="position" type="text" autocomplete="organization-title"></label>
+          <label>Город кандидата<input name="city" type="text" autocomplete="address-level2"></label>
+          <label>Телефон<input name="phone" type="tel" autocomplete="tel"></label>
+          <label>Электронная почта<input name="email" type="email" autocomplete="email"></label>
+        </div>
+      </details>
       <label class="consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных и добавление резюме в базу кандидатов «ИМЕНА»</span></label>
       <label class="form-trap" aria-hidden="true">Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="button" type="submit">Отправить резюме</button>

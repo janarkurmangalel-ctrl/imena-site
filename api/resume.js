@@ -699,7 +699,8 @@ module.exports = async function handler(req, res) {
       last_name: fieldValue('last_name'),
       position: fieldValue('position'),
       city: fieldValue('city'),
-      phone: fieldValue('phone')
+      phone: fieldValue('phone'),
+      email: fieldValue('email')
     };
     const submittedValues = Object.fromEntries(
       Object.entries(submitted).filter(([, value]) => Boolean(value))
@@ -754,7 +755,12 @@ module.exports = async function handler(req, res) {
       }
     }
     if (!importMode && missingFields.length) {
-      return reply(res, 400, { ok: false, message: 'Заполните имя, фамилию, должность и город.' });
+      const labels = { first_name: 'имя', last_name: 'фамилия', position: 'должность', city: 'город' };
+      return reply(res, 422, {
+        ok: false,
+        message: `Уточните поля, которые не удалось распознать: ${missingFields.map((name) => labels[name]).join(', ')}.`,
+        missingFields
+      });
     }
     if (importMode && (!data.first_name || !data.last_name)) {
       return reply(res, 422, {
@@ -764,10 +770,18 @@ module.exports = async function handler(req, res) {
       });
     }
     if (!data.phone && !data.email) {
-      return reply(res, 422, { ok: false, message: 'В резюме не найден телефон или e-mail.' });
+      return reply(res, 422, {
+        ok: false,
+        message: 'В резюме не найден телефон или e-mail. Укажите один из контактов.',
+        missingFields: ['phone', 'email']
+      });
     }
 
-    const source = fieldValue('source') || 'сайт Imena.kz';
+    const campaign = ['utm_source', 'utm_medium', 'utm_campaign']
+      .map((key) => fieldValue(key).slice(0, 100))
+      .filter(Boolean)
+      .join(' / ');
+    const source = fieldValue('source') || (campaign ? `сайт Imena.kz / ${campaign}` : 'сайт Imena.kz');
     const result = await saveCandidate(data, uploadedFile.originalFilename || 'resume.pdf', buffer, source);
     console.log('resume upload succeeded', { contactId: result.id, action: result.action });
     return reply(res, 200, {

@@ -37,6 +37,12 @@ module.exports = async function handler(req, res) {
     const phone = clean(body.phone, 50);
     const service = clean(body.service, 180);
     const consent = clean(body.consent, 10);
+    const vacancy = clean(body.vacancy, 150);
+    const city = clean(body.city, 100);
+    const campaign = ['utm_source', 'utm_medium', 'utm_campaign']
+      .map((key) => clean(body[key], 100))
+      .filter(Boolean)
+      .join(' / ');
     const assessment = body.assessment && typeof body.assessment === 'object' ? body.assessment : null;
     const assessmentScore = Number(assessment?.score);
     const assessmentLevel = clean(assessment?.level, 80);
@@ -69,6 +75,11 @@ module.exports = async function handler(req, res) {
       ? `Диагностика зрелости: ${company || name} — ${assessmentScore}/100`
       : `Заявка с сайта ИМЕНА: ${service || 'Консультация'}`;
 
+    const recruitingNote = [
+      vacancy && `Вакансия: ${vacancy}`,
+      city && `Город вакансии: ${city}`
+    ].filter(Boolean).join('\n');
+
     const fields = {
       TITLE: leadTitle.slice(0, 200),
       NAME: name,
@@ -78,8 +89,8 @@ module.exports = async function handler(req, res) {
       PHONE: [{ VALUE: phone, VALUE_TYPE: 'WORK' }],
       ...(email ? { EMAIL: [{ VALUE: email, VALUE_TYPE: 'WORK' }] } : {}),
       SOURCE_ID: 'WEB',
-      SOURCE_DESCRIPTION: `Заявка через imena.kz. Услуга: ${service || 'Консультация'}`,
-      ...(assessmentComment ? { COMMENTS: assessmentComment } : {}),
+      SOURCE_DESCRIPTION: `Заявка через imena.kz. Услуга: ${service || 'Консультация'}${campaign ? `. Кампания: ${campaign}` : ''}`,
+      ...((assessmentComment || recruitingNote) ? { COMMENTS: assessmentComment || recruitingNote } : {}),
       OPENED: 'N'
     };
     const response = await fetch(`${webhook}/crm.lead.add.json`, {

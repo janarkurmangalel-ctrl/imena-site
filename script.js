@@ -7,6 +7,19 @@ const resumeForm = document.querySelector('#resume-form');
 const resumeNote = document.querySelector('#resume-note');
 const menuToggle = document.querySelector('.js-menu-toggle');
 const siteNavigation = document.querySelector('#site-navigation');
+const recruitingFields = document.querySelector('#recruiting-fields');
+const resumeDetails = document.querySelector('#resume-details');
+
+function syncRecruitingFields() {
+  const recruitment = serviceField.value === 'Рекрутинг';
+  recruitingFields.hidden = !recruitment;
+  recruitingFields.querySelectorAll('input').forEach((input) => {
+    input.disabled = !recruitment;
+  });
+}
+
+serviceField.addEventListener('change', syncRecruitingFields);
+syncRecruitingFields();
 
 function closeSiteMenu() {
   siteNavigation.classList.remove('is-open');
@@ -40,16 +53,25 @@ window.addEventListener('resize', () => {
 document.querySelectorAll('.js-open-form').forEach((button) => {
   button.addEventListener('click', () => {
     serviceField.value = button.dataset.service || 'Другая задача / консультация';
+    syncRecruitingFields();
     leadDialog.showModal();
   });
 });
 
 const requestParams = new URLSearchParams(window.location.search);
 const requestedService = requestParams.get('service');
+const sourceTags = Object.fromEntries(
+  ['utm_source', 'utm_medium', 'utm_campaign']
+    .map((key) => [key, requestParams.get(key)])
+    .filter(([, value]) => value)
+);
 if (requestParams.get('request') === '1') {
   const matchingOption = Array.from(serviceField.options).find((option) => option.value === requestedService);
   if (matchingOption) serviceField.value = matchingOption.value;
+  syncRecruitingFields();
   leadDialog.showModal();
+} else if (requestParams.get('resume') === '1') {
+  resumeDialog.showModal();
 }
 
 document.querySelectorAll('.js-open-resume').forEach((button) => {
@@ -82,7 +104,7 @@ leadForm.addEventListener('submit', async (event) => {
     const response = await fetch('/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(leadForm)))
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(leadForm)), ...sourceTags })
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.message || 'Не удалось отправить заявку.');
@@ -90,7 +112,7 @@ leadForm.addEventListener('submit', async (event) => {
     formNote.textContent = result.message || 'Заявка отправлена в Bitrix24.';
     formNote.style.color = '#d8ff00';
     leadForm.reset();
-    serviceField.value = 'Консультация';
+    syncRecruitingFields();
     setTimeout(() => leadDialog.close(), 1800);
   } catch (error) {
     formNote.textContent = error.message || 'Не удалось отправить заявку. Попробуйте ещё раз.';
@@ -110,18 +132,33 @@ resumeForm.addEventListener('submit', async (event) => {
   resumeNote.style.color = '#d8ff00';
 
   try {
+    const submission = new FormData(resumeForm);
+    for (const [key, value] of Object.entries(sourceTags)) submission.set(key, value);
     const response = await fetch('/api/resume', {
       method: 'POST',
-      body: new FormData(resumeForm)
+      body: submission
     });
     const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.message || 'Не удалось загрузить резюме.');
+    if (!response.ok || !result.ok) {
+      if (Array.isArray(result.missingFields) && result.missingFields.length) {
+        const firstField = resumeForm.elements.namedItem(result.missingFields[0]);
+        resumeDetails.open = true;
+        if (firstField) firstField.focus();
+      }
+      throw new Error(result.message || 'Не удалось загрузить резюме.');
+    }
 
     resumeNote.textContent = result.message;
     resumeNote.style.color = '#d8ff00';
     resumeForm.reset();
+    resumeDetails.open = false;
     submitButton.textContent = 'Резюме отправлено';
-    setTimeout(() => resumeDialog.close(), 1800);
+    const closeTimer = setTimeout(() => resumeDialog.close(), 1800);
+    resumeDialog.addEventListener('close', () => {
+      clearTimeout(closeTimer);
+      submitButton.disabled = false;
+      submitButton.textContent = 'Отправить резюме';
+    }, { once: true });
   } catch (error) {
     resumeNote.textContent = error.message || 'Не удалось загрузить резюме. Попробуйте ещё раз.';
     resumeNote.style.color = '#ff7a7a';
