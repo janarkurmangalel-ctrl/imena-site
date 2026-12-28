@@ -85,6 +85,14 @@
 .kdp-landing .service-page-cta h2{font-size:clamp(36px,6vw,80px)}
 .kdp-landing .whatsapp-float{display:none}
 @media(max-width:720px){.kdp-landing .service-page-hero{padding-top:105px}.kdp-landing .service-page-hero h1{font-size:clamp(36px,8.5vw,59px)}.kdp-landing .hero-actions.kdp-offer{gap:12px}.kdp-landing .kdp-risk-lead{grid-template-columns:1fr;gap:12px}.kdp-landing .kdp-number{border-left:0;border-top:1px solid #303030;padding:16px 0 0}.kdp-landing .kdp-number strong{font-size:clamp(40px,10vw,66px)}}
+.kdp-landing .kdp-promo{max-width:690px;border-left:2px solid var(--lime);padding:12px 0 12px 18px;margin:25px 0 0}
+.kdp-landing .kdp-promo p{margin:0}
+.kdp-landing .kdp-promo .kdp-promo-label{font-size:12px;line-height:1.4;letter-spacing:.065em;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:7px}
+.kdp-landing .kdp-promo .kdp-promo-title{font-size:clamp(19px,2.15vw,28px);font-weight:700;line-height:1.25;letter-spacing:-.035em;color:var(--white)}
+.kdp-landing .kdp-promo .kdp-promo-title strong{color:var(--lime)}
+.kdp-landing .kdp-promo .kdp-promo-terms{color:#bcbcbc;font-size:14px;line-height:1.45;margin-top:7px;max-width:630px}
+.kdp-landing .kdp-promo[hidden]{display:none}
+@media(max-width:720px){.kdp-landing .kdp-promo{margin-top:18px;padding:9px 0 9px 12px}.kdp-landing .kdp-promo .kdp-promo-terms{font-size:13px}.kdp-landing .hero-actions.kdp-offer{margin-top:20px}}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Кадровый аутсорсинг","serviceType":"Кадровый аутсорсинг","provider":{"@type":"ProfessionalService","name":"ИМЕНА","url":"https://imena.kz/"},"areaServed":{"@type":"Country","name":"Казахстан"},"url":"https://imena.kz/services/hr-outsourcing/","description":"Кадровый аутсорсинг для бизнеса в Казахстане от 200 000 ₸ в месяц. Аудит КДП, трудовые договоры, приказы, табели, ЕСУТД и контроль кадровых рисков."}</script>
 </head>
@@ -99,6 +107,11 @@
       <p class="eyebrow">Кадровый аутсорсинг для бизнеса</p>
       <h1>Кадровые ошибки <span>стоят бизнесу денег.</span></h1>
       <p class="hero-lead">Договоры, приказы, табели и Enbek под контролем. Берём кадровое делопроизводство на себя, чтобы вы управляли бизнесом, а не исправляли чужие ошибки.</p>
+      <aside class="kdp-promo" id="kdp-january-offer" aria-label="Специальное предложение">
+        <p class="kdp-promo-label">Первые 10 компаний · до 10 января 2027</p>
+        <p class="kdp-promo-title">Стратегическая сессия по HR (до 4-х часов) — <strong>бесплатно.</strong></p>
+        <p class="kdp-promo-terms">При заключении договора и оплате первого месяца кадрового аутсорсинга до 10 января. Сессию проведём в первый месяц сотрудничества.</p>
+      </aside>
       <div class="hero-actions kdp-offer"><a class="button" href="../../?request=1&service=%D0%9A%D0%B0%D0%B4%D1%80%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B0%D1%83%D1%82%D1%81%D0%BE%D1%80%D1%81%D0%B8%D0%BD%D0%B3#contact">Записаться на консультацию</a><div class="kdp-price"><strong>от 200 000 ₸</strong><span>в месяц</span></div></div>
     </section>
     <section class="kdp-section kdp-risks" id="kadry-risks">
@@ -153,6 +166,7 @@
     <div><a href="tel:+77754113033">+7 775 411 30 33</a><a href="mailto:zhanara@imena.kz">zhanara@imena.kz</a><a href="https://instagram.com/imena.kz" target="_blank" rel="noreferrer">Instagram</a></div>
   </footer>
   <a class="whatsapp-float" href="https://wa.me/77754113033" target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp"><span class="whatsapp-float-icon" aria-hidden="true">💬</span><span>Написать в WhatsApp</span></a>
+  <script>if (Date.now() >= Date.parse('2027-01-11T00:00:00+05:00')) document.getElementById('kdp-january-offer').hidden = true;</script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
