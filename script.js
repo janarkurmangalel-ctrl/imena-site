@@ -11,6 +11,32 @@ const recruitingFields = document.querySelector('#recruiting-fields');
 const staffFields = document.querySelector('#staff-fields');
 const staffInput = staffFields?.querySelector('input');
 const resumeDetails = document.querySelector('#resume-details');
+const vacancySelect = document.querySelector('#vacancy-select');
+const vacancyCustom = document.querySelector('#vacancy-custom');
+const vacancyInput = document.querySelector('#vacancy-input');
+
+function syncVacancyFields() {
+  const active = serviceField.value === 'Рекрутинг';
+  const custom = vacancySelect.value === '__other';
+  vacancySelect.disabled = !active;
+  vacancySelect.required = active;
+  vacancyCustom.hidden = !active || !custom;
+  vacancyInput.disabled = !active;
+  vacancyInput.required = active && custom;
+  if (!custom) vacancyInput.value = vacancySelect.value;
+}
+function setVacancy(value) {
+  const clean = (value || '').trim().slice(0,150);
+  const known = Array.from(vacancySelect.options).some(option => option.value === clean && option.value !== '__other');
+  vacancySelect.value = known ? clean : (clean ? '__other' : '');
+  vacancyInput.value = clean;
+  syncVacancyFields();
+}
+vacancySelect.addEventListener('change', () => {
+  if (vacancySelect.value === '__other') vacancyInput.value = '';
+  syncVacancyFields();
+  if (vacancySelect.value === '__other') vacancyInput.focus();
+});
 
 function syncRecruitingFields() {
   const outsourcing = serviceField.value === 'Кадровый аутсорсинг';
@@ -24,6 +50,7 @@ function syncRecruitingFields() {
   recruitingFields.querySelectorAll('input').forEach((input) => {
     input.disabled = !recruitment;
   });
+  syncVacancyFields();
 }
 
 serviceField.addEventListener('change', syncRecruitingFields);
@@ -79,8 +106,7 @@ if (requestParams.get('request') === '1') {
   if (matchingOption) serviceField.value = matchingOption.value;
   syncRecruitingFields();
   if (serviceField.value === 'Рекрутинг' && requestedVacancy) {
-    const vacancyInput = leadForm.elements.namedItem('vacancy');
-    if (vacancyInput) vacancyInput.value = requestedVacancy.trim().slice(0, 150);
+    setVacancy(requestedVacancy);
   }
   leadDialog.showModal();
 } else if (requestParams.get('resume') === '1') {
