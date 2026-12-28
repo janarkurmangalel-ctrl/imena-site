@@ -168,6 +168,17 @@ showResultButton.addEventListener('click', () => {
     <article class="assessment-priority"><strong><span>${item.title}</span><span>${item.percent}%</span></strong><p>Отмечено ${item.implemented} из ${item.total} практик этого направления.</p></article>
   `).join('');
   document.querySelector('#assessment-recommendation').textContent = currentResult.recommendation;
+  const routes = [
+    { label: 'Кадровый аутсорсинг — отдельно оценить кадровые риски', url: '/services/hr-outsourcing/' },
+    { label: 'Подбор персонала — усилить команду', url: '/services/recruiting/' },
+    { label: 'Цифровая трансформация — систематизировать процессы', url: '/services/business-digital-transformation/' },
+    { label: 'HR-бренд — привлекать и удерживать таланты', url: '/services/employer-brand/' },
+    { label: 'Цифровая трансформация — масштабировать автоматизацию и ИИ', url: '/services/business-digital-transformation/' }
+  ];
+  const route = routes[Math.min(4, Math.floor(currentResult.score / 20))];
+  const serviceLink = document.querySelector('#assessment-service-link');
+  serviceLink.href = route.url;
+  serviceLink.textContent = route.label + ' ↗';
   resultPanel.hidden = false;
   gate.hidden = false;
   showResultButton.disabled = true;
