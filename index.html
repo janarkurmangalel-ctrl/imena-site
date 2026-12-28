@@ -422,6 +422,9 @@
           <label>Должность<input name="position" autocomplete="organization-title"></label>
           <label>Компания<input name="company" autocomplete="organization"></label>
         </div>
+        <div id="staff-fields" hidden>
+          <label>Количество сотрудников в штате<input name="staff_count" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Например, 25" disabled></label>
+        </div>
         <div id="recruiting-fields" hidden>
           <div class="form-grid">
             <label>Кого ищете?<input name="vacancy" maxlength="150" placeholder="Например, руководителя отдела продаж"></label>
@@ -475,6 +478,6 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=20261228-staff"></script>
 </body>
 </html>
