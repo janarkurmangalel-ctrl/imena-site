@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ИМЕНА — рекрутинг, кадровый аутсорсинг и HR-консалтинг в Казахстане</title>
-  <meta name="description" content="ИМЕНА помогает компаниям Казахстана с подбором руководителей и специалистов, кадровым аутсорсингом, HR-консалтингом и цифровой трансформацией.">
+  <title>ИМЕНА — кадровый аутсорсинг, подбор, цифровая трансформация и HR-бренд</title>
+  <meta name="description" content="ИМЕНА помогает бизнесу Казахстана: кадровый аутсорсинг, подбор персонала, цифровая трансформация и HR-бренд.">
   <link rel="canonical" href="https://imena.kz/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ИМЕНА — рекрутинг, кадровый аутсорсинг и HR-консалтинг в Казахстане">
-  <meta property="og:description" content="Подбор руководителей и специалистов, кадровый аутсорсинг, HR-консалтинг и цифровая трансформация для компаний Казахстана.">
+  <meta property="og:title" content="ИМЕНА — кадровый аутсорсинг, подбор, цифровая трансформация и HR-бренд">
+  <meta property="og:description" content="Кадровый аутсорсинг, подбор персонала, цифровая трансформация и HR-бренд для компаний Казахстана.">
   <meta property="og:url" content="https://imena.kz/">
   <meta property="og:image" content="https://imena.kz/assets/imena-social-portrait-v1.jpg">
   <meta property="og:image:secure_url" content="https://imena.kz/assets/imena-social-portrait-v1.jpg">
@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://imena.kz/assets/imena-social-portrait-v1.jpg">
   <meta name="twitter:image:alt" content="Жанара Курмангаликызы, основатель ИМЕНА">
-  <meta name="twitter:title" content="ИМЕНА — рекрутинг, кадровый аутсорсинг и HR-консалтинг в Казахстане">
-  <meta name="twitter:description" content="Подбор специалистов, кадровый аутсорсинг и HR-консалтинг для компаний Казахстана.">
+  <meta name="twitter:title" content="ИМЕНА — кадровый аутсорсинг, подбор, цифровая трансформация и HR-бренд">
+  <meta name="twitter:description" content="Кадровый аутсорсинг, подбор персонала, цифровая трансформация и HR-бренд для компаний Казахстана.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,7 +29,7 @@
     "url": "https://imena.kz/",
     "telephone": "+7 775 411 30 33",
     "email": "zhanara@imena.kz",
-    "description": "Подбор руководителей и специалистов, кадровый аутсорсинг, HR-консалтинг и цифровая трансформация для компаний Казахстана.",
+    "description": "Кадровый аутсорсинг, подбор персонала, цифровая трансформация и HR-бренд для компаний Казахстана.",
     "areaServed": {
       "@type": "Country",
       "name": "Казахстан"
@@ -40,6 +40,32 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M14 15h9v34h-9zm14 0h8l14 21V15h9v34h-8L37 28v21h-9z' fill='%23D8FF00'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    #services a.primary-service { color: inherit; text-decoration: none; cursor: pointer; }
+    #services a.primary-service:hover h3,
+    #services a.primary-service:focus-visible h3,
+    #services a.primary-service:hover .service-arrow,
+    #services a.primary-service:focus-visible .service-arrow { color: var(--lime); }
+    #services a.primary-service.digital-service:hover h3,
+    #services a.primary-service.digital-service:focus-visible h3,
+    #services a.primary-service.digital-service:hover .service-arrow,
+    #services a.primary-service.digital-service:focus-visible .service-arrow { color: #28C5F4; }
+    #services a.primary-service:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    #situations .focus-problems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #situations .focus-problems article { padding: 26px 24px 28px 0; border-right: 0; }
+    #situations .focus-problems article:nth-child(odd) { border-right: 1px solid var(--line-light); }
+    #situations .focus-problems article:nth-child(even) { padding-left: 24px; padding-right: 0; }
+    @media (max-width: 900px) {
+      #services .primary-service .service-arrow { grid-column: 3; grid-row: 1 / span 2; }
+      #services .primary-service .service-no { grid-column: 1; grid-row: 1; }
+    }
+    @media (max-width: 580px) {
+      #situations .focus-problems { grid-template-columns: 1fr; }
+      #situations .focus-problems article:nth-child(n) { min-height: auto; padding: 22px 0; border-right: 0; }
+      #services .primary-service { padding-left: 0; }
+      #services .primary-service:hover, #services .primary-service:focus-within { padding-left: 4px; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -66,9 +92,9 @@
       <div class="hero-copy reveal">
         <p class="eyebrow">Открывая новые имена в Казахстане и Центральной Азии</p>
         <h1>Помогаем бизнесу находить сильных людей и <span>выстраивать работающий HR</span></h1>
-        <p class="hero-lead">Разбираемся в задаче компании и находим, что даст результат: точный подбор, сильная структура, понятные процессы или цифровые инструменты.</p>
+        <p class="hero-lead">Четыре направления для бизнеса: кадровый аутсорсинг, подбор персонала, цифровая трансформация и HR-бренд.</p>
         <div class="hero-actions">
-          <button class="button js-open-form" type="button" data-service="Рекрутинг">Нанять сотрудника</button>
+          <button class="button js-open-form" type="button">Обсудить задачу бизнеса</button>
           <button class="button button-ghost js-open-resume" type="button">Отправить резюме</button>
         </div>
       </div>
@@ -133,13 +159,11 @@
         <div><h2>Начинаем с задачи бизнеса</h2></div>
         <p>Одна проблема может иметь несколько причин. Помогаем разобраться, где нужен первый шаг.</p>
       </div>
-      <div class="problem-grid">
-        <article><span>01</span><h3>Нужно найти сильного специалиста или руководителя</h3><p>Согласуем профиль, оценим рынок и представим кандидатов под реальные задачи компании.</p><a href="#recruiting">Как устроен подбор <b>↘</b></a></article>
-        <article><span>02</span><h3>Роли и ответственность в команде размыты</h3><p>Разберём структуру, функции и взаимодействие подразделений.</p><a href="#services">Организационный консалтинг <b>↘</b></a></article>
-        <article><span>03</span><h3>Растёт текучесть или расходы на персонал</h3><p>Посмотрим на данные, нагрузку, мотивацию и процессы, чтобы определить приоритеты изменений.</p><a href="#services">Диагностика и HR-консалтинг <b>↘</b></a></article>
-        <article><span>04</span><h3>Кадровые процессы отнимают время</h3><p>Настроим кадровое сопровождение и подскажем, что можно автоматизировать.</p><a href="#services">Кадровый аутсорсинг <b>↘</b></a></article>
-        <article><span>05</span><h3>HR не успевает за изменениями бизнеса</h3><p>Свяжем HR-процессы и приоритеты команды с целями руководителей.</p><a href="#services">HR-консалтинг и оргструктура <b>↘</b></a></article>
-        <article><span>06</span><h3>Руководителям нужно договориться о приоритетах</h3><p>Проведём стратегическую сессию и переведём обсуждение в решения, сроки и ответственность.</p><a href="#services">Стратегические сессии <b>↘</b></a></article>
+      <div class="problem-grid focus-problems">
+        <article><span>01</span><h3>Кадровые документы и сроки отнимают время</h3><p>Настроим кадровое сопровождение и возьмём регулярные задачи на себя.</p><a href="/services/hr-outsourcing/">Кадровый аутсорсинг <b aria-hidden="true">↗</b></a></article>
+        <article><span>02</span><h3>Нужно найти сильного специалиста или руководителя</h3><p>Согласуем профиль, оценим рынок и представим кандидатов под задачи компании.</p><a href="/services/recruiting/">Подбор персонала <b aria-hidden="true">↗</b></a></article>
+        <article><span>03</span><h3>Заявки теряются, а процессы не под контролем</h3><p>Определим узкие места и автоматизируем повторяющиеся задачи.</p><a href="/services/business-digital-transformation/">Цифровая трансформация <b aria-hidden="true">↗</b></a></article>
+        <article><span>04</span><h3>Сложно привлекать и удерживать сильных сотрудников</h3><p>Определим преимущества компании как работодателя и сделаем их заметными для кандидатов.</p><a href="/services/employer-brand/">HR-бренд <b aria-hidden="true">↗</b></a></article>
       </div>
     </section>
 
@@ -149,81 +173,34 @@
           <p class="section-number">03 / Услуги</p>
           <h2>Решения для бизнеса</h2>
         </div>
-        <p>От точечного найма и кадрового сопровождения до изменений в HR-системе.</p>
+        <p>Четыре направления, которые помогают бизнесу работать системно и расти.</p>
       </div>
 
       <div class="service-list">
-        <article class="service-row featured">
-          <span class="service-no">01</span>
-          <div><h3><a href="/services/recruiting/">Рекрутинг</a></h3><p>Находим специалистов и руководителей по компетенциям, ценностям и реальным задачам бизнеса.</p></div>
-          <span class="price">Индивидуально</span>
-          <a href="/services/recruiting/" aria-label="Подробнее о рекрутинге">↘</a>
-        </article>
-        <article class="service-row">
-          <span class="service-no">02</span>
-          <div><h3><a href="/services/hr-outsourcing/">Кадровый аутсорсинг</a></h3><p>Порядок в документах, соблюдение сроков и снижение кадровых рисков.</p></div>
+        <a class="service-row primary-service featured" href="/services/hr-outsourcing/">
+          <span class="service-no" aria-hidden="true">01</span>
+          <div><h3>Кадровый аутсорсинг</h3><p>Ведём кадровое делопроизводство, контролируем сроки и помогаем снизить кадровые риски.</p></div>
           <span class="price">от 165 000 ₸ / мес.</span>
-          <button class="arrow-button js-open-form" data-service="Кадровый аутсорсинг" aria-label="Оставить заявку на кадровый аутсорсинг">↗</button>
-        </article>
-        <article class="service-row">
-          <span class="service-no">03</span>
-          <div><h3><a href="/services/employer-brand/">Развитие HR-бренда</a></h3><p>Определяем преимущества компании как работодателя, формируем EVP и план продвижения в вакансиях, соцсетях и внутренних коммуникациях.</p></div>
+          <span class="arrow-button service-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-row primary-service" href="/services/recruiting/">
+          <span class="service-no" aria-hidden="true">02</span>
+          <div><h3>Подбор персонала</h3><p>Находим специалистов и руководителей по компетенциям и реальным задачам бизнеса.</p></div>
           <span class="price">Индивидуально</span>
-          <button class="arrow-button js-open-form" data-service="Развитие HR-бренда" aria-label="Оставить заявку на развитие HR-бренда">↗</button>
-        </article>
-        <article class="service-row">
-          <span class="service-no">04</span>
-          <div><h3><a href="/services/hr-consulting-organization-design/">HR-консалтинг и оргструктура</a></h3><p>Анализируем HR-процессы, структуру, роли и ответственность. Готовим приоритеты и план изменений.</p></div>
-          <span class="price">Индивидуально</span>
-          <button class="arrow-button js-open-form" data-service="HR-консалтинг и оргструктура" aria-label="Оставить заявку на HR-консалтинг и оргструктуру">↗</button>
-        </article>
-
-        <article class="service-row">
-          <span class="service-no">05</span>
-          <div><h3><a href="/services/compensation-grading-motivation/">ФОТ, грейды и мотивация</a></h3><p>Анализируем численность, оплату, грейды и показатели. Помогаем связать вознаграждение с задачами бизнеса.</p></div>
-          <span class="price">Индивидуально</span>
-          <button class="arrow-button js-open-form" data-service="ФОТ, грейды и мотивация" aria-label="Оставить заявку на анализ ФОТ, грейдов и мотивации">↗</button>
-        </article>
-        <article class="service-row digital-service">
-          <span class="service-no">06</span>
-          <div><h3><a href="/services/business-digital-transformation/">Цифровая трансформация бизнеса</a></h3><p>Описываем процессы, подбираем и внедряем цифровые инструменты, автоматизируем заявки, продажи, операции и управленческую отчётность.</p></div>
+          <span class="arrow-button service-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-row primary-service digital-service" href="/services/business-digital-transformation/">
+          <span class="service-no" aria-hidden="true">03</span>
+          <div><h3>Цифровая трансформация</h3><p>Описываем процессы и внедряем Битрикс24: заявки, продажи, операции и управленческую отчётность.</p></div>
           <span class="price">После диагностики</span>
-          <a href="/services/business-digital-transformation/" aria-label="Подробнее о цифровой трансформации бизнеса">↗</a>
-        </article>
-        <article class="service-row">
-          <span class="service-no">07</span>
-          <div><h3><a href="/services/recruiter-training/">Обучение рекрутингу</a></h3><p>Практическая программа по поиску, оценке и найму кандидатов для команды заказчика.</p></div>
-          <span class="price">от 500 000 ₸</span>
-          <button class="arrow-button js-open-form" data-service="Обучение рекрутингу" aria-label="Оставить заявку на обучение рекрутингу">↗</button>
-        </article>
-        <article class="service-row">
-          <span class="service-no">08</span>
-          <div><h3><a href="/services/competency-interviews/">Интервью по компетенциям</a></h3><p>Оцениваем кандидата или сотрудника по требованиям к роли и готовим профессиональное заключение.</p></div>
-          <span class="price">55 000 ₸ / интервью</span>
-          <button class="arrow-button js-open-form" data-service="Интервью по компетенциям" aria-label="Оставить заявку на интервью по компетенциям">↗</button>
-        </article>
-        <article class="service-row">
-          <span class="service-no">09</span>
-          <div><h3><a href="/services/career-guidance/">Профориентация и карьерная консультация</a></h3><p>Определяем сильные стороны, карьерные цели и подходящие следующие шаги.</p></div>
-          <span class="price">30 000 ₸ / консультация</span>
-          <button class="arrow-button js-open-form" data-service="Профориентация и карьерная консультация" aria-label="Оставить заявку на профориентацию или карьерную консультацию">↗</button>
-        </article>        <article class="service-row strategic-service" tabindex="0" aria-label="Проведение стратегических сессий — показать подробности">
-          <span class="service-no">10</span>
-          <div>
-            <h3><a href="/services/strategy-sessions/">Проведение стратегических сессий</a></h3>
-            <p class="service-teaser"><strong>Стратегия, которую команда принимает и реализует.</strong></p>
-            <span class="service-reveal-hint">Как проходит сессия ↘</span>
-            <div class="service-details">
-              <div class="service-details-inner">
-                <p>Переводим разрозненные взгляды руководителей в единые приоритеты, измеримые цели и решения с персональной ответственностью.</p>
-                <p class="service-steps"><strong>Как работаем:</strong> диагностика бизнеса и управленческих противоречий → интервью с ключевыми руководителями → сценарий под задачу компании → стратегическая сессия → дорожная карта на 90 дней с ответственными и сроками → контрольная встреча по внедрению.</p>
-                <p class="service-result"><strong>Результат:</strong> согласованная позиция команды, 3–5 стратегических приоритетов и конкретный план действий — без решений, которые остаются на флипчарте.</p>
-              </div>
-            </div>
-          </div>
-          <span class="price">от 350 000 ₸</span>
-          <button class="arrow-button js-open-form" data-service="Проведение стратегических сессий" aria-label="Оставить заявку на проведение стратегической сессии">↗</button>
-        </article>
+          <span class="arrow-button service-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-row primary-service" href="/services/employer-brand/">
+          <span class="service-no" aria-hidden="true">04</span>
+          <div><h3>HR-бренд</h3><p>Формируем EVP и стратегию привлечения талантов, усиливаем репутацию работодателя.</p></div>
+          <span class="price">Индивидуально</span>
+          <span class="arrow-button service-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
       <div class="digital-transform-panel" id="digital-transformation">
         <div class="digital-transform-copy">
@@ -432,17 +409,11 @@
         <label for="service-field">Какая услуга вас интересует?
           <select name="service" id="service-field" required>
             <option value="">Выберите услугу</option>
-        <option value="Рекрутинг">Рекрутинг</option>
-        <option value="Кадровый аутсорсинг">Кадровый аутсорсинг</option>
-        <option value="Развитие HR-бренда">Развитие HR-бренда</option>
-        <option value="HR-консалтинг и оргструктура">HR-консалтинг и оргструктура</option>
-        <option value="ФОТ, грейды и мотивация">ФОТ, грейды и мотивация</option>
-        <option value="Цифровая трансформация бизнеса">Цифровая трансформация бизнеса</option>
-        <option value="Обучение рекрутингу">Обучение рекрутингу</option>
-        <option value="Интервью по компетенциям">Интервью по компетенциям</option>
-        <option value="Профориентация и карьерная консультация">Профориентация и карьерная консультация</option>
-        <option value="Проведение стратегических сессий">Проведение стратегических сессий</option>
-            <option value="Другая задача / консультация">Другая задача / консультация</option>
+            <option value="Кадровый аутсорсинг">Кадровый аутсорсинг</option>
+            <option value="Рекрутинг">Подбор персонала</option>
+            <option value="Цифровая трансформация бизнеса">Цифровая трансформация</option>
+            <option value="Развитие HR-бренда">HR-бренд</option>
+            <option value="Другая задача / консультация">Нужна консультация по выбору направления</option>
           </select>
         </label>
         <div class="form-grid">
@@ -494,7 +465,7 @@
     </form>
   </dialog>
 
-  <a class="whatsapp-float" href="https://wa.me/77754113033?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2C%20%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%2C%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%B2%D1%8B%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82%D0%B5%3F" target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp">
+  <a class="whatsapp-float" href="https://wa.me/77754113033?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20%D1%81%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%81%D1%82%D0%B2%D0%BE%D0%BC%20%D0%98%D0%9C%D0%95%D0%9D%D0%90." target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp">
     <span class="whatsapp-float-icon" aria-hidden="true">💬</span>
     <span>Написать в WhatsApp</span>
   </a>
