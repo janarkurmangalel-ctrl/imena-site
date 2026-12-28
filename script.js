@@ -8,9 +8,17 @@ const resumeNote = document.querySelector('#resume-note');
 const menuToggle = document.querySelector('.js-menu-toggle');
 const siteNavigation = document.querySelector('#site-navigation');
 const recruitingFields = document.querySelector('#recruiting-fields');
+const staffFields = document.querySelector('#staff-fields');
+const staffInput = staffFields?.querySelector('input');
 const resumeDetails = document.querySelector('#resume-details');
 
 function syncRecruitingFields() {
+  const outsourcing = serviceField.value === 'Кадровый аутсорсинг';
+  if (staffFields && staffInput) {
+    staffFields.hidden = !outsourcing;
+    staffInput.disabled = !outsourcing;
+    staffInput.required = outsourcing;
+  }
   const recruitment = serviceField.value === 'Рекрутинг';
   recruitingFields.hidden = !recruitment;
   recruitingFields.querySelectorAll('input').forEach((input) => {
