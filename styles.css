@@ -1200,3 +1200,26 @@ footer > .footer-contacts span { overflow-wrap: anywhere; }
     gap: 6px 16px;
   }
 }
+
+/* Homepage services: premium, prominent typography with a balanced responsive scale. */
+#services .service-list .primary-service h3{
+  font-size:clamp(32px,4.15vw,58px);
+  font-weight:700;
+  line-height:1.02;
+  letter-spacing:-.055em;
+  margin-bottom:10px;
+  overflow-wrap:break-word;
+  transition:color .25s ease;
+}
+#services .service-list .primary-service>div{min-width:0}
+#services .service-list .primary-service:hover h3,
+#services .service-list .primary-service:focus-visible h3{color:var(--lime)}
+#services .service-list .digital-service:hover h3,
+#services .service-list .digital-service:focus-visible h3{color:#28C5F4}
+@media(max-width:600px){
+  #services .service-list .primary-service h3{
+    font-size:clamp(27px,6.7vw,39px);
+    line-height:1.07;
+    letter-spacing:-.045em;
+  }
+}
