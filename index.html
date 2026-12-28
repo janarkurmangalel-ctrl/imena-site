@@ -427,8 +427,9 @@
         </div>
         <div id="recruiting-fields" hidden>
           <div class="form-grid">
-            <label>Кого ищете?<input name="vacancy" maxlength="150" placeholder="Например, руководителя отдела продаж"></label>
+            <label>Должность, которую нужно закрыть<select id="vacancy-select"><option value="">Выберите должность</option><option value="Руководитель высшего звена">Руководитель высшего звена</option><option value="Генеральный директор">Генеральный директор</option><option value="Операционный директор">Операционный директор</option><option value="Исполнительный директор">Исполнительный директор</option><option value="HRD">HRD</option><option value="Заведующий производством">Заведующий производством</option><option value="Коммерческий директор">Коммерческий директор</option><option value="Руководитель отдела продаж (РОП)">Руководитель отдела продаж (РОП)</option><option value="Менеджер по продажам">Менеджер по продажам</option><option value="Главный бухгалтер">Главный бухгалтер</option><option value="Бухгалтер">Бухгалтер</option><option value="Маркетолог">Маркетолог</option><option value="IT-специалист">IT-специалист</option><option value="HR-специалист">HR-специалист</option><option value="Рекрутер">Рекрутер</option><option value="Бизнес-ассистент">Бизнес-ассистент</option><option value="__other">Другая должность</option></select></label>
             <label>Город вакансии<input name="city" maxlength="100" placeholder="Например, Астана"></label>
+            <div id="vacancy-custom" hidden><label>Укажите должность<input id="vacancy-input" name="vacancy" maxlength="150" placeholder="Например, инженер"></label></div>
           </div>
         </div>
         <label>Номер телефона<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required></label>
@@ -478,6 +479,6 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 
-  <script src="./script.js?v=20261229-vacancy"></script>
+  <script src="./script.js?v=20261229-dropdown"></script>
 </body>
 </html>
