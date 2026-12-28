@@ -26,6 +26,31 @@
     @media(max-width:900px){.maturity-path ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:480px){.maturity-path ol{grid-template-columns:1fr}.maturity-path li{padding:10px 0}}
   </style>
+  <style>
+    .lifecycle-section{padding:clamp(36px,5vw,64px) var(--pad);background:#f6f3ee;color:#102c3b;scroll-margin-top:90px}
+    .lifecycle-inner{max-width:1180px;margin:auto}
+    .lifecycle-section h2{font-size:clamp(28px,4vw,48px);line-height:1.07;letter-spacing:-.04em;margin:0 0 12px}
+    .lifecycle-inner>p{max-width:800px;margin:0 0 20px;font-size:16px;line-height:1.55}
+    .lifecycle-options{padding:0;margin:20px 0 0;border:0;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .lifecycle-options legend{font-weight:700;margin-bottom:12px;font-size:15px}
+    .lifecycle-choice{display:flex;align-items:flex-start;gap:9px;padding:16px 13px;min-width:0;border:1px solid #cad3d6;background:#fff;border-radius:12px;cursor:pointer}
+    .lifecycle-choice:has(input:checked){border-color:#005893;box-shadow:inset 0 0 0 1px #005893;background:#e8f6fc}
+    .lifecycle-choice:focus-within{outline:2px solid #005893;outline-offset:3px}
+    .lifecycle-choice input{width:16px;height:16px;flex:none;margin:3px 0 0;accent-color:#005893}
+    .lifecycle-choice strong{display:block;font-size:15px;line-height:1.25;margin-bottom:7px}
+    .lifecycle-choice span span{display:block;font-size:13px;line-height:1.45;color:#456574}
+    .lifecycle-result{padding:20px;margin-top:16px;background:#e6f3f9;border-radius:12px}
+    .lifecycle-result[hidden],#assessment-lifecycle-summary[hidden]{display:none!important}
+    .lifecycle-result p{line-height:1.55;margin:0 0 10px}
+    .lifecycle-result a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#005893}
+    .lifecycle-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px}
+    .lifecycle-actions .button{background:#102c3b;color:white;white-space:normal;text-align:center}
+    .lifecycle-skip{border:0;background:transparent;color:#456574;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:8px 0}
+    .lifecycle-section .lifecycle-source{font-size:12px;line-height:1.55;color:#456574;margin:16px 0 0}
+    .lifecycle-source a{text-decoration:underline;color:inherit}
+    @media(max-width:960px){.lifecycle-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.lifecycle-options{grid-template-columns:1fr}.lifecycle-choice{padding:12px}}
+  </style>
 </head>
 <body class="digital-assessment-page">
   <header class="site-header">
@@ -40,7 +65,27 @@
       <h1>Проверьте, насколько бизнес готов к следующему этапу роста</h1>
       <p>Оцените не только технологии. Чек-лист охватывает стратегию и оргструктуру, HR и человеческий потенциал, процессы, Bitrix24, данные, автоматизацию, ИИ и управление изменениями.</p>
       <div class="assessment-page-facts"><span>5 направлений</span><span>42 критерия</span><span>Результат сразу на экране</span></div>
-      <a class="button" href="#digital-assessment">Начать оценку зрелости ↓</a>
+      <a class="button" href="#lifecycle">Определить стадию развития ↓</a>
+    </section>
+
+    <section class="lifecycle-section" id="lifecycle" aria-labelledby="lifecycle-title">
+      <div class="lifecycle-inner">
+        <h2 id="lifecycle-title">На каком этапе развития ваш бизнес?</h2>
+        <p>На каждом этапе свои задачи. Выберите ситуацию, которая ближе всего вашей компании, и мы подскажем, с чего начать.</p>
+        <fieldset class="lifecycle-options" id="lifecycle-options">
+          <legend>Что сейчас происходит в вашей компании?</legend>
+          <label class="lifecycle-choice"><input type="radio" name="lifecycle-stage" value="infancy"><span><strong>Младенчество</strong><span>Всё зависит от собственника, правил и систем пока мало.</span></span></label>
+          <label class="lifecycle-choice"><input type="radio" name="lifecycle-stage" value="growth"><span><strong>Бурный рост</strong><span>Клиентов и задач всё больше, команда не успевает.</span></span></label>
+          <label class="lifecycle-choice"><input type="radio" name="lifecycle-stage" value="adolescence"><span><strong>Юность</strong><span>Растёт команда, но делегирование и процессы дают сбои.</span></span></label>
+          <label class="lifecycle-choice"><input type="radio" name="lifecycle-stage" value="prime"><span><strong>Расцвет</strong><span>Система и команда работают, важно удержать темп и гибкость.</span></span></label>
+          <label class="lifecycle-choice"><input type="radio" name="lifecycle-stage" value="aging"><span><strong>Старение</strong><span>Согласования тормозят, инициативы угасают, рост замедляется.</span></span></label>
+        </fieldset>
+        <div class="lifecycle-result" id="lifecycle-result" aria-live="polite" hidden>
+          <p id="lifecycle-insight"></p><a id="lifecycle-service" href="/#services"></a><span id="lifecycle-secondary-wrap" hidden> · <a id="lifecycle-secondary" href="/#services"></a></span>
+        </div>
+        <div class="lifecycle-actions"><a class="button" href="#digital-assessment">Продолжить диагностику ↓</a><button class="lifecycle-skip" type="button" id="lifecycle-clear" hidden>Сбросить выбор</button></div>
+        <p class="lifecycle-source">Экспресс-самооценка ИМЕНА по мотивам <a href="https://www.adizes.com/organizational-lifecycle" target="_blank" rel="noopener noreferrer">модели жизненного цикла Ицхака Адизеса</a>. Пять укрупнённых ситуаций, а не официальный тест. Стадия развития и уровень зрелости оцениваются независимо.</p>
+      </div>
     </section>
 
     <section class="digital-assessment" id="digital-assessment" aria-labelledby="digital-assessment-title">
@@ -77,6 +122,7 @@
           <h4>Направления, где сейчас больше всего возможностей для роста</h4>
           <div class="assessment-priority-list" id="assessment-priorities"></div>
           <div class="assessment-next-step"><strong>Рекомендуемый следующий шаг</strong><p id="assessment-recommendation"></p></div>
+          <div id="assessment-lifecycle-summary" class="assessment-next-step" hidden><strong>Предварительная стадия развития</strong><p id="assessment-lifecycle-text"></p></div>
           <div class="assessment-level-service"><p>Возможное решение ИМЕНА для вашего уровня:</p><a id="assessment-service-link" href="/#services">Подобрать решение ↗</a></div>
           <p class="assessment-followup">Хотите получить результат на e-mail и обсудить его со специалистом? Оставьте контакты ниже — менеджер «ИМЕНА» свяжется с вами и поможет определить подходящий формат работы.</p>
         </section>
