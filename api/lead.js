@@ -1,9 +1,18 @@
+// Commercial submissions must only reach the new IMENA CRM.
 function getBitrixWebhook() {
-  for (const value of [process.env.BITRIX_WEBHOOK, process.env.BITRIX_WEBHOOK_URL]) {
-    const candidate = String(value || '').trim().replace(/\/+$/, '');
+  for (const value of [
+    process.env.BITRIX_LEAD_WEBHOOK,
+    process.env.TELEGRAM_BITRIX_WEBHOOK,
+    process.env.BITRIX_WEBHOOK,
+    process.env.BITRIX_WEBHOOK_URL
+  ]) {
     try {
-      const parsed = new URL(candidate);
-      if (parsed.protocol === 'https:' && parsed.hostname) return candidate;
+      const url = new URL(String(value || '').trim());
+      if (
+        url.protocol === 'https:' && url.hostname.toLowerCase() === 'imena1.bitrix24.kz' &&
+        !url.port && !url.username && !url.password && !url.search && !url.hash &&
+        /^\/rest\/\d+\/[a-z0-9_-]+\/?$/i.test(url.pathname)
+      ) return url.href.replace(/\/+$/, '');
     } catch {}
   }
   return '';
@@ -95,6 +104,7 @@ module.exports = async function handler(req, res) {
     };
     const response = await fetch(`${webhook}/crm.lead.add.json`, {
       method: 'POST',
+      redirect: 'error',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fields })
     });
@@ -160,9 +170,11 @@ module.exports = async function handler(req, res) {
       ok: true,
       id: result.result,
       emailSent,
-      message: emailSent
-        ? 'Заявка сохранена в Bitrix24, результат отправлен на e-mail.'
-        : 'Заявка сохранена в Bitrix24. Автоматическая отправка письма не подтверждена.'
+      message: !isAssessment
+        ? 'Спасибо! Заявка принята. Мы свяжемся с вами для согласования консультации.'
+        : emailSent
+          ? 'Заявка сохранена в Bitrix24, результат отправлен на e-mail.'
+          : 'Заявка сохранена в Bitrix24. Автоматическая отправка письма не подтверждена.'
     });
   } catch (error) {
     console.error('Website lead submission failed', error.message);
