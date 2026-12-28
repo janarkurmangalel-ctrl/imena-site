@@ -46,6 +46,8 @@ module.exports = async function handler(req, res) {
     const phone = clean(body.phone, 50);
     const service = clean(body.service, 180);
     const consent = clean(body.consent, 10);
+    const staffCount = clean(body.staff_count, 20);
+    const isOutsourcing = service === 'Кадровый аутсорсинг';
     const vacancy = clean(body.vacancy, 150);
     const city = clean(body.city, 100);
     const campaign = ['utm_source', 'utm_medium', 'utm_campaign']
@@ -65,6 +67,9 @@ module.exports = async function handler(req, res) {
 
     if (!name || !phone || !['on', 'yes'].includes(consent)) {
       return reply(res, 400, { ok: false, message: 'Заполните имя, телефон и подтвердите согласие.' });
+    }
+    if (isOutsourcing && staffCount && (!/^\d+$/.test(staffCount) || Number(staffCount) > 1000000)) {
+      return reply(res, 400, { ok: false, message: 'Укажите корректное количество сотрудников в штате.' });
     }
     if (isAssessment && (!assessment || !Number.isInteger(assessmentScore) || assessmentScore < 0 || assessmentScore > 100 || !assessmentLevel || !assessmentRecommendation || (!email || email.indexOf('@') < 1 || email.lastIndexOf('.') < email.indexOf('@') + 2 || email.lastIndexOf('.') === email.length - 1 || email.includes(' ')) || assessmentAnswers.length !== 42)) {
       return reply(res, 400, { ok: false, message: 'Проверьте e-mail и завершите диагностику перед отправкой.' });
@@ -89,6 +94,9 @@ module.exports = async function handler(req, res) {
       city && `Город вакансии: ${city}`
     ].filter(Boolean).join('\n');
 
+    const staffNote = isOutsourcing && staffCount ? `Количество сотрудников в штате: ${Number(staffCount)}` : '';
+    const leadComment = [assessmentComment || recruitingNote, staffNote].filter(Boolean).join('\n');
+
     const fields = {
       TITLE: leadTitle.slice(0, 200),
       NAME: name,
@@ -99,7 +107,7 @@ module.exports = async function handler(req, res) {
       ...(email ? { EMAIL: [{ VALUE: email, VALUE_TYPE: 'WORK' }] } : {}),
       SOURCE_ID: 'WEB',
       SOURCE_DESCRIPTION: `Заявка через imena.kz. Услуга: ${service || 'Консультация'}${campaign ? `. Кампания: ${campaign}` : ''}`,
-      ...((assessmentComment || recruitingNote) ? { COMMENTS: assessmentComment || recruitingNote } : {}),
+      ...(leadComment ? { COMMENTS: leadComment } : {}),
       OPENED: 'N'
     };
     const response = await fetch(`${webhook}/crm.lead.add.json`, {
