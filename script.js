@@ -68,6 +68,7 @@ document.querySelectorAll('.js-open-form').forEach((button) => {
 
 const requestParams = new URLSearchParams(window.location.search);
 const requestedService = requestParams.get('service');
+const requestedVacancy = requestParams.get('vacancy');
 const sourceTags = Object.fromEntries(
   ['utm_source', 'utm_medium', 'utm_campaign']
     .map((key) => [key, requestParams.get(key)])
@@ -77,6 +78,10 @@ if (requestParams.get('request') === '1') {
   const matchingOption = Array.from(serviceField.options).find((option) => option.value === requestedService);
   if (matchingOption) serviceField.value = matchingOption.value;
   syncRecruitingFields();
+  if (serviceField.value === 'Рекрутинг' && requestedVacancy) {
+    const vacancyInput = leadForm.elements.namedItem('vacancy');
+    if (vacancyInput) vacancyInput.value = requestedVacancy.trim().slice(0, 150);
+  }
   leadDialog.showModal();
 } else if (requestParams.get('resume') === '1') {
   resumeDialog.showModal();
