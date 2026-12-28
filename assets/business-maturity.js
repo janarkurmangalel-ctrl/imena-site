@@ -78,6 +78,52 @@ const principles = [
   }
 ];
 
+// Independent, optional lifecycle self-selection. It never changes the 42-criterion score.
+const lifecycleRoutes = {
+  infancy: { title:'Младенчество', insight:'Закрепите базовые правила и снизьте зависимость от ежедневного участия собственника.', label:'Кадровый аутсорсинг', url:'/services/hr-outsourcing/' },
+  growth: { title:'Бурный рост', insight:'Усильте команду и не дайте росту оборота обернуться потерей качества и контроля.', label:'Подбор персонала', url:'/services/recruiting/' },
+  adolescence: { title:'Юность', insight:'Распределите ответственность, стандартизируйте процессы и настройте цифровые инструменты.', label:'Цифровая трансформация', url:'/services/business-digital-transformation/' },
+  prime: { title:'Расцвет', insight:'Сохраняйте гибкость, укрепляйте команду и масштабируйте только те практики, которые дают результат.', label:'HR-бренд', url:'/services/employer-brand/', secondaryLabel:'Цифровая трансформация', secondaryUrl:'/services/business-digital-transformation/' },
+  aging: { title:'Старение', insight:'Начните с поиска узких мест, пересмотра процессов и восстановления эффективности команды.', label:'Цифровая трансформация', url:'/services/business-digital-transformation/', secondaryLabel:'Подбор персонала', secondaryUrl:'/services/recruiting/' }
+};
+let lifecycleSelection = null;
+const lifecycleOptions = document.querySelector('#lifecycle-options');
+function updateLifecycleSummary() {
+  const summary = document.querySelector('#assessment-lifecycle-summary');
+  summary.hidden = !lifecycleSelection;
+  document.querySelector('#assessment-lifecycle-text').textContent = lifecycleSelection ? lifecycleSelection.title + ' (по самооценке). ' + lifecycleSelection.insight : '';
+}
+if (lifecycleOptions) {
+  const clear = document.querySelector('#lifecycle-clear');
+  const panel = document.querySelector('#lifecycle-result');
+  const secondaryWrap = document.querySelector('#lifecycle-secondary-wrap');
+  lifecycleOptions.addEventListener('change', (event) => {
+    if (event.target.name !== 'lifecycle-stage') return;
+    lifecycleSelection = lifecycleRoutes[event.target.value] || null;
+    if (!lifecycleSelection) return;
+    document.querySelector('#lifecycle-insight').textContent = lifecycleSelection.insight;
+    const link = document.querySelector('#lifecycle-service');
+    link.href = lifecycleSelection.url;
+    link.textContent = lifecycleSelection.label + ' ↗';
+    secondaryWrap.hidden = !lifecycleSelection.secondaryUrl;
+    if (lifecycleSelection.secondaryUrl) {
+      const secondary = document.querySelector('#lifecycle-secondary');
+      secondary.href = lifecycleSelection.secondaryUrl;
+      secondary.textContent = lifecycleSelection.secondaryLabel + ' ↗';
+    }
+    panel.hidden = false;
+    clear.hidden = false;
+    updateLifecycleSummary();
+  });
+  clear.addEventListener('click', () => {
+    lifecycleOptions.querySelectorAll('input[type="radio"]').forEach(input => { input.checked = false; });
+    lifecycleSelection = null;
+    panel.hidden = true;
+    clear.hidden = true;
+    updateLifecycleSummary();
+  });
+}
+
 const form = document.querySelector('#assessment-lead-form');
 const principlesNode = document.querySelector('#assessment-principles');
 const progress = document.querySelector('#assessment-progress');
@@ -211,7 +257,7 @@ form.addEventListener('submit', async (event) => {
       score: currentResult.score,
       level: currentResult.level.title,
       priorities: prioritiesText,
-      recommendation: currentResult.recommendation,
+      recommendation: currentResult.recommendation + (lifecycleSelection ? ' Стадия развития (самооценка ИМЕНА): ' + lifecycleSelection.title + '. ' + lifecycleSelection.insight : ''),
       answers
     }
   };
