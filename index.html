@@ -39,7 +39,7 @@
   </script>
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M14 15h9v34h-9zm14 0h8l14 21V15h9v34h-8L37 28v21h-9z' fill='%23D8FF00'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=20261229-premium"><link rel="stylesheet" href="/assets/imena-product.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=20261229-premium"><link rel="stylesheet" href="/assets/imena-product.css?v=1"><link rel="stylesheet" href="/assets/imena-motion.css?v=1">
   <style>
     /* Premium, always-visible service links in the two homepage service blocks. */
     #services .service-list { --service-champagne: #E6D4AF; --service-ink: #242117; border-top-color: rgba(230,212,175,.26); }
@@ -177,7 +177,8 @@
   </header>
 
   <main id="top">
-    <section class="hero section-dark">
+    <section class="hero section-dark imena-motion-hero">
+      <div class="imena-motion-field" aria-hidden="true"><canvas id="imena-motion-canvas"></canvas></div>
       <div class="glow glow-one"></div>
       <div class="hero-copy reveal">
         <p class="eyebrow hero-mission"><strong>Открывая новые имена</strong><span>в Казахстане и Центральной Азии</span></p>
@@ -198,7 +199,7 @@
         </div>
         <p class="founder-role">Жанара Курмангаликызы — HRD и HRBP. Опыт в IT, агробизнесе, образовании и других отраслях.</p>
       </div>
-      <div class="hero-index" aria-hidden="true">01</div>
+      <button type="button" class="imena-motion-toggle" aria-label="Приостановить анимацию" aria-pressed="false" hidden><span aria-hidden="true" class="imena-motion-symbol"></span><span class="imena-motion-label">Пауза</span></button>
     </section>
 
     <section class="home-bitrix-offer" aria-label="Условия подключения Битрикс24">
@@ -592,6 +593,6 @@
   
   
 
-  <script defer src="/assets/imena-events.js?v=1"></script><script src="./script.js?v=20261229-product"></script>
+  <script defer src="/assets/imena-events.js?v=1"></script><script defer src="/assets/imena-motion.js?v=1"></script><script src="./script.js?v=20261229-product"></script>
 </body>
 </html>
