@@ -39,7 +39,7 @@
   </script>
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M14 15h9v34h-9zm14 0h8l14 21V15h9v34h-8L37 28v21h-9z' fill='%23D8FF00'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=20261229-premium"><link rel="stylesheet" href="/assets/imena-product.css?v=1"><link rel="stylesheet" href="/assets/imena-motion.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=20261229-premium"><link rel="stylesheet" href="/assets/imena-product.css?v=1"><link rel="stylesheet" href="/assets/imena-panorama.css?v=1">
   <style>
     /* Premium, always-visible service links in the two homepage service blocks. */
     #services .service-list { --service-champagne: #E6D4AF; --service-ink: #242117; border-top-color: rgba(230,212,175,.26); }
@@ -177,9 +177,11 @@
   </header>
 
   <main id="top">
-    <section class="hero section-dark imena-motion-hero">
-      <div class="imena-motion-field" aria-hidden="true"><canvas id="imena-motion-canvas"></canvas></div>
-      <div class="glow glow-one"></div>
+    <section class="hero section-dark imena-panorama-hero">
+      <div class="imena-panorama" aria-hidden="true">
+        <div class="imena-panorama-slide is-active"><img src="/assets/hero-production.webp" fetchpriority="high" alt="" width="1600" height="800"></div>
+        <div class="imena-panorama-slide"><img src="/assets/hero-agriculture.webp" alt="" width="1600" height="900"></div>
+      </div>
       <div class="hero-copy reveal">
         <p class="eyebrow hero-mission"><strong>Открывая новые имена</strong><span>в Казахстане и Центральной Азии</span></p>
         <h1>Люди. Системы. Технологии. <span>Архитектура роста вашего бизнеса.</span></h1>
@@ -190,17 +192,11 @@
         </div>
         <p class="imena-nda-note"><strong>NDA</strong><span>Все проекты — под соглашением о неразглашении.</span></p>
       </div>
-      <div class="hero-portrait reveal">
-        <div class="portrait-frame">
-          <img src="./assets/founder-studio.jpg" alt="Основатель HR-агентства ИМЕНА" width="1122" height="1402">
-        </div>
-        <div class="portrait-caption">
-          <span>Жанара Курмангаликызы</span>
-          <strong>Основатель «ИМЕНА»</strong>
-        </div>
-        <p class="founder-role">Жанара Курмангаликызы — HRD и HRBP. Опыт в IT, агробизнесе, образовании и других отраслях.</p>
+      <div class="imena-panorama-controls" aria-label="Отраслевые панорамы">
+        <button class="imena-panorama-choice is-active" type="button" aria-pressed="true" data-panorama="0">Производство</button>
+        <button class="imena-panorama-choice" type="button" aria-pressed="false" data-panorama="1">Агробизнес</button>
+        <button type="button" class="imena-panorama-pause" aria-label="Приостановить смену фотографий" aria-pressed="false" title="Приостановить"><span aria-hidden="true">Ⅱ</span></button>
       </div>
-      <button type="button" class="imena-motion-toggle" aria-label="Приостановить анимацию" aria-pressed="false" hidden><span aria-hidden="true" class="imena-motion-symbol"></span><span class="imena-motion-label">Пауза</span></button>
     </section>
 
     <section class="home-bitrix-offer" aria-label="Условия подключения Битрикс24">
@@ -464,7 +460,7 @@
     <section class="founder-section section-light" id="about">
       <p class="section-number">08 / Основатель</p>
       <div class="founder-grid">
-        <div><p class="eyebrow">ЖАНАРА КУРМАНГАЛИКЫЗЫ · ОСНОВАТЕЛЬ «ИМЕНА»</p><h2>Экспертиза, которая начинается с работы внутри бизнеса</h2></div>
+        <div><p class="eyebrow">ЖАНАРА КУРМАНГАЛИКЫЗЫ · ОСНОВАТЕЛЬ «ИМЕНА»</p><h2>Экспертиза, которая начинается с работы внутри бизнеса</h2><img class="imena-founder-photo" src="/assets/founder-studio.jpg" alt="Жанара Курмангаликызы, основатель ИМЕНА" width="1122" height="1402" loading="lazy"></div>
         <div><p>Я работаю на стыке HR и задач бизнеса: помогаю находить нужных людей, настраивать процессы и превращать договорённости в понятную систему работы.</p><p>В проектах важно не только подготовить документ или закрыть вакансию. Важно, чтобы руководители понимали, что делать дальше, а команда могла поддерживать результат в ежедневной работе.</p><button class="text-button js-open-form" data-service="Другая задача / консультация" type="button">Познакомиться и обсудить задачу ↗</button><p>12 лет профессионального опыта в HR и управлении людьми.</p><a class="ip-case-link" href="/founder/">Профиль основателя ↗</a><p><a class="ip-case-link" href="/assets/IMENA-company-profile.pdf" download>Скачать профиль компании (PDF) ↓</a></p></div>
       </div>
     </section>
@@ -594,6 +590,6 @@
   
   
 
-  <script defer src="/assets/imena-events.js?v=1"></script><script defer src="/assets/imena-motion.js?v=1"></script><script src="./script.js?v=20261229-product"></script>
+  <script defer src="/assets/imena-events.js?v=1"></script><script defer src="/assets/imena-panorama.js?v=1"></script><script src="./script.js?v=20261229-product"></script>
 </body>
 </html>
