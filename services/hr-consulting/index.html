@@ -89,6 +89,8 @@
 @media(max-width:850px){.hrc-test-layout,.hrc-result-columns{grid-template-columns:1fr}.hrc-grid,.hrc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){.hrc-grid,.hrc-deliverables,.hrc-steps,.hrc-fields{grid-template-columns:1fr}.hrc-grid article+article{padding-left:0}.hrc-hero .button{white-space:normal;text-align:center}}
 </style>
+  <link rel="stylesheet" href="/assets/privacy.css?v=1">
+  <script defer src="/assets/privacy.js?v=1"></script>
 </head>
 <body class="hr-consulting-page">
   <header class="site-header">
@@ -116,7 +118,7 @@
           <p id="hrc-description"></p>
           <div class="hrc-result-columns"><div><h4>Пять зон управления</h4><div id="hrc-bars"></div></div><div><h4>Ваши следующие шаги</h4><div class="hrc-priorities" id="hrc-priorities"></div></div></div>
           <div class="hrc-result-form"><h4>Разберём результат вместе</h4><p>Оставьте контакты, если хотите обсудить, какие изменения дадут эффект именно вашему бизнесу. Результат и ответы будут переданы в CRM ИМЕНА только после отправки.</p>
-            <form id="hrc-form"><div class="hrc-fields"><label>Имя<input name="name" autocomplete="given-name" maxlength="100" required></label><label>Компания<input name="company" autocomplete="organization" maxlength="150" required></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 700 000 00 00" maxlength="50" required></label><label>Численность штата<input name="staff_count" type="number" min="1" max="1000000" required></label></div><label class="hrc-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных и контакт по итогам диагностики.</span></label><button class="button button-dark" type="submit">Записаться на разбор результата ↗</button><p class="hrc-status" role="status" id="hrc-form-status"></p></form>
+            <form id="hrc-form"><div class="hrc-fields"><label>Имя<input name="name" autocomplete="given-name" maxlength="100" required></label><label>Компания<input name="company" autocomplete="organization" maxlength="150" required></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 700 000 00 00" maxlength="50" required></label><label>Численность штата<input name="staff_count" type="number" min="1" max="1000000" required></label></div><label class="hrc-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных и контакт по итогам диагностики. Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label><button class="button button-dark" type="submit">Записаться на разбор результата ↗</button><p class="hrc-status" role="status" id="hrc-form-status"></p></form>
             <button class="hrc-reset" id="hrc-reset" type="button">Пройти заново</button></div>
         </section>
       </div>
@@ -139,10 +141,11 @@
     <a class="brand" href="../../"><span>ИМЕНА</span><i></i></a>
     <p>Помогаем бизнесу находить сильных людей и выстраивать работающие системы.</p>
     <div><a href="tel:+77754113033">+7 775 411 30 33</a><a href="mailto:zhanara@imena.kz">zhanara@imena.kz</a><a href="https://instagram.com/imena.kz" target="_blank" rel="noreferrer">Instagram</a></div>
-  </footer>
+  <div class="imena-privacy-links"><a href="/privacy/">Политика конфиденциальности</a><button type="button" class="imena-cookie-settings" data-imena-cookie-settings>Настройки cookie</button></div>
+</footer>
   <a class="whatsapp-float" href="https://wa.me/77754113033" target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp"><span class="whatsapp-float-icon" aria-hidden="true">💬</span><span>Написать в WhatsApp</span></a>
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  
+  
 <script>
 (()=>{"use strict";
 const dims=[{"title":"Стратегия и цели","qs":["Цели бизнеса переведены в конкретные задачи подразделений.","Руководители понимают, какие результаты ждёт от них собственник.","План численности и компетенций связан с планами роста бизнеса."],"action":"Согласовать 3–5 приоритетов бизнеса и перевести их в цели команд.","deliverable":"Карта целей и кадровый план"},{"title":"Структура и ответственность","qs":["У ключевых ролей есть понятные зоны ответственности и полномочия.","Решения принимаются на нужном уровне без постоянного согласования с собственником.","Нет регулярного дублирования функций и конфликтов между подразделениями."],"action":"Зафиксировать зоны ответственности и права принятия решений в одном ключевом процессе.","deliverable":"Оргструктура, роли и матрица ответственности"},{"title":"Команда и компетенции","qs":["Есть чёткие критерии подбора для ключевых должностей.","Новые сотрудники проходят адаптацию с понятными результатами.","Руководители регулярно работают с дефицитом компетенций и преемственностью."],"action":"Определить критические позиции и составить план найма, адаптации и развития.","deliverable":"Профили ролей и план развития команды"},{"title":"Эффективность и ФОТ","qs":["Результативность ключевых ролей измеряется конкретными показателями.","Руководители знают затраты на персонал и связь ФОТ с результатами бизнеса.","Мотивация стимулирует нужные бизнесу результаты, а не просто выполнение действий."],"action":"Выбрать ключевые показатели результата и проверить, какие данные нужны для анализа затрат на персонал.","deliverable":"Система KPI, аналитика ФОТ и принципы мотивации"},{"title":"Лидерство и изменения","qs":["Руководители регулярно обсуждают результаты и обратную связь с сотрудниками.","Изменения имеют ответственного, сроки, ресурсы и критерии успеха.","После внедрения изменений команда закрепляет новые правила работы и проверяет эффект."],"action":"Выбрать один приоритет изменений, назначить владельца и договориться о еженедельном контроле.","deliverable":"План изменений и управленческий ритм"}],choices=["Нет / не выполняется","Есть эпизодически","Работает частично","Работает регулярно"],questions=dims.flatMap((d,i)=>d.qs.map(q=>({dim:i,question:q}))),answers=Array(questions.length).fill(null);let index=0,submitting=false,submitted=false;

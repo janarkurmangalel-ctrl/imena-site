@@ -51,6 +51,8 @@
     @media(max-width:960px){.lifecycle-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:480px){.lifecycle-options{grid-template-columns:1fr}.lifecycle-choice{padding:12px}}
   </style>
+  <link rel="stylesheet" href="/assets/privacy.css?v=1">
+  <script defer src="/assets/privacy.js?v=1"></script>
 </head>
 <body class="digital-assessment-page">
   <header class="site-header">
@@ -139,7 +141,7 @@
               <label>Телефон для звонка<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required maxlength="50"></label>
               <label>E-mail для результата<input name="email" type="email" autocomplete="email" placeholder="name@company.kz" required maxlength="180"></label>
             </div>
-            <label class="assessment-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных, отправку результата на указанный e-mail и звонок по итогам диагностики.</span></label>
+            <label class="assessment-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных, отправку результата на указанный e-mail и звонок по итогам диагностики. Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label>
             <button class="button assessment-submit" type="submit">Отправить результат и запросить звонок</button>
             <p class="assessment-form-note" id="assessment-form-note" role="status" aria-live="polite">Контакты, уровень и ответы будут переданы в CRM «ИМЕНА».</p>
           </form>
@@ -152,7 +154,8 @@
     <a class="brand" href="../"><span>ИМЕНА</span><i></i></a>
     <p>Соединяем сильных людей и сильный бизнес.</p>
     <div><a href="tel:+77754113033">+7 775 411 30 33</a><a href="mailto:zhanara@imena.kz">zhanara@imena.kz</a><a href="https://instagram.com/imena.kz" target="_blank" rel="noreferrer">Instagram</a></div>
-  </footer>
+  <div class="imena-privacy-links"><a href="/privacy/">Политика конфиденциальности</a><button type="button" class="imena-cookie-settings" data-imena-cookie-settings>Настройки cookie</button></div>
+</footer>
   <script src="../assets/business-maturity.js" defer></script>
 </body>
 </html>

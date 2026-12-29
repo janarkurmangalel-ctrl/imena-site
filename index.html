@@ -99,6 +99,8 @@
     .digital-transform-panel .eyebrow,.home-bitrix-offer .home-bitrix-kicker{font-size:12px;font-weight:650;line-height:1.5;letter-spacing:.09em}
     .digital-transform-panel .button,.home-bitrix-offer .button{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:600;line-height:1.35;letter-spacing:0}
   </style>
+  <link rel="stylesheet" href="/assets/privacy.css?v=1">
+  <script defer src="/assets/privacy.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -449,7 +451,8 @@
       <span>ИП SREDA · ИИН 870530450193</span>
       <span>Юридический адрес: г. Костанай, ул. Шақшақ Жәнібек, 45А, 31</span>
     </div>
-  </footer>
+  <div class="imena-privacy-links"><a href="/privacy/">Политика конфиденциальности</a><button type="button" class="imena-cookie-settings" data-imena-cookie-settings>Настройки cookie</button></div>
+</footer>
 
   <dialog id="lead-dialog" aria-labelledby="lead-title">
     <button class="dialog-close" type="button" aria-label="Закрыть форму">×</button>
@@ -485,7 +488,7 @@
           </div>
         </div>
         <label>Номер телефона<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required></label>
-        <label class="consent"><input name="consent" type="checkbox" required><span>Согласен(на) на обработку персональных данных</span></label>
+        <label class="consent"><input name="consent" type="checkbox" required><span>Согласен(на) на обработку персональных данных. Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label>
         <button class="button" type="submit">Отправить заявку</button>
         <p class="form-note" id="form-note">Заявка будет отправлена в Bitrix24.</p>
       </form>
@@ -514,7 +517,7 @@
           <label>Электронная почта<input name="email" type="email" autocomplete="email"></label>
         </div>
       </details>
-      <label class="consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных и добавление резюме в базу кандидатов «ИМЕНА»</span></label>
+      <label class="consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных и добавление резюме в базу кандидатов «ИМЕНА». Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label>
       <label class="form-trap" aria-hidden="true">Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="button" type="submit">Отправить резюме</button>
       <p class="form-note" id="resume-note" role="status"></p>
@@ -526,10 +529,8 @@
     <span>Написать в WhatsApp</span>
   </a>
 
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  
+  
 
   <script src="./script.js?v=20261229-dropdown"></script>
 </body>
