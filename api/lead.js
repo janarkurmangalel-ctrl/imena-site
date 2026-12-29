@@ -47,6 +47,7 @@ module.exports = async function handler(req, res) {
     const service = clean(body.service, 180);
     const consent = clean(body.consent, 10);
     const staffCount = clean(body.staff_count, 20);
+    const businessTask = clean(body.business_task, 600);
     const isOutsourcing = service === 'Кадровый аутсорсинг';
     const vacancy = clean(body.vacancy, 150);
     const city = clean(body.city, 100);
@@ -112,7 +113,7 @@ module.exports = async function handler(req, res) {
     ].filter(Boolean).join('\n');
 
     const staffNote = isOutsourcing && staffCount ? `Количество сотрудников в штате: ${Number(staffCount)}` : '';
-    const leadComment = [assessmentComment || hrComment || recruitingNote, staffNote].filter(Boolean).join('\n');
+    const leadComment = [assessmentComment || hrComment || recruitingNote, staffNote, businessTask && `Задача бизнеса: ${businessTask}`].filter(Boolean).join('\n');
 
     const fields = {
       TITLE: leadTitle.slice(0, 200),

@@ -82,7 +82,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 900) closeSiteMenu();
+  if (window.innerWidth > 1150) closeSiteMenu();
 });
 
 document.querySelectorAll('.js-open-form').forEach((button) => {
@@ -90,6 +90,7 @@ document.querySelectorAll('.js-open-form').forEach((button) => {
     serviceField.value = button.dataset.service || 'Другая задача / консультация';
     syncRecruitingFields();
     leadDialog.showModal();
+    window.imenaTrack?.('lead_open', {source: 'homepage'});
   });
 });
 
@@ -148,6 +149,7 @@ leadForm.addEventListener('submit', async (event) => {
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.message || 'Не удалось отправить заявку.');
 
+    window.imenaTrack?.('lead_success', {service: serviceField.value});
     formNote.textContent = result.message || 'Заявка отправлена в Bitrix24.';
     formNote.style.color = '#d8ff00';
     leadForm.reset();
