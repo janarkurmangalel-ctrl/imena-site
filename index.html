@@ -39,7 +39,7 @@
   </script>
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M14 15h9v34h-9zm14 0h8l14 21V15h9v34h-8L37 28v21h-9z' fill='%23D8FF00'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=20261229-premium"><link rel="stylesheet" href="/assets/imena-product.css?v=1"><link rel="stylesheet" href="/assets/imena-panorama.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=20261229-premium"><link rel="stylesheet" href="/assets/imena-product.css?v=1"><link rel="stylesheet" href="/assets/imena-panorama.css?v=2">
   <style>
     /* Premium, always-visible service links in the two homepage service blocks. */
     #services .service-list { --service-champagne: #E6D4AF; --service-ink: #242117; border-top-color: rgba(230,212,175,.26); }
@@ -180,6 +180,7 @@
     <section class="hero section-dark imena-panorama-hero">
       <div class="imena-panorama" aria-hidden="true">
         <div class="imena-panorama-slide is-active"><img src="/assets/hero-production.webp" fetchpriority="high" alt="" width="1600" height="800"></div>
+        <div class="imena-panorama-slide"><img src="/assets/hero-robotics.webp" alt="" width="1600" height="900"></div>
         <div class="imena-panorama-slide"><img src="/assets/hero-agriculture.webp" alt="" width="1600" height="900"></div>
       </div>
       <div class="hero-copy reveal">
@@ -192,9 +193,14 @@
         </div>
         <p class="imena-nda-note"><strong>NDA</strong><span>Все проекты — под соглашением о неразглашении.</span></p>
       </div>
+      <div class="imena-hero-founder reveal">
+        <div class="imena-hero-founder-frame"><img src="/assets/founder-studio.jpg" alt="Жанара Курмангаликызы, основатель ИМЕНА" width="1122" height="1402"></div>
+        <div class="imena-hero-founder-label"><span>Жанара Курмангаликызы</span><strong>Основатель ИМЕНА</strong></div>
+      </div>
       <div class="imena-panorama-controls" aria-label="Отраслевые панорамы">
         <button class="imena-panorama-choice is-active" type="button" aria-pressed="true" data-panorama="0">Производство</button>
-        <button class="imena-panorama-choice" type="button" aria-pressed="false" data-panorama="1">Агробизнес</button>
+        <button class="imena-panorama-choice" type="button" aria-pressed="false" data-panorama="1">Роботизация</button>
+        <button class="imena-panorama-choice" type="button" aria-pressed="false" data-panorama="2">Агробизнес</button>
         <button type="button" class="imena-panorama-pause" aria-label="Приостановить смену фотографий" aria-pressed="false" title="Приостановить"><span aria-hidden="true">Ⅱ</span></button>
       </div>
     </section>
@@ -350,6 +356,7 @@
     </section>
 
     <section class="ip-home-block" id="methodology"><div><p class="ip-kicker">IMENA · PEOPLE &amp; BUSINESS MATURITY</p><h2>Пять измерений зрелости бизнеса.</h2><p>Системный подход: от кадровой безопасности до культуры, управления и технологий.</p><a class="button button-ghost" href="/methodology/">Наша методология <span aria-hidden="true">↗</span></a></div><div class="ip-home-list"><a class="ip-link" href="/services/hr-outsourcing/">Кадровая безопасность <span aria-hidden="true">↗</span></a><a class="ip-link" href="/services/recruiting/">Человеческий капитал <span aria-hidden="true">↗</span></a><a class="ip-link" href="/services/hr-consulting/">Организационная зрелость <span aria-hidden="true">↗</span></a><a class="ip-link" href="/services/business-digital-transformation/">Цифровая зрелость <span aria-hidden="true">↗</span></a><a class="ip-link" href="/services/employer-brand/">Культура и HR-бренд <span aria-hidden="true">↗</span></a></div></section>
+    <a class="imena-industry-strip imena-industry-strip--production" href="/expertise/manufacturing/" aria-label="Отраслевая экспертиза: Производство"><img src="/assets/hero-production.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><span>Производство <i aria-hidden="true">↗</i></span></a>
     <section class="working-path section-lime">
       <p class="section-number">04 / Как работаем</p>
       <div class="section-heading">
@@ -401,6 +408,7 @@
       </article>
       <div class="case-cta"><p>Есть похожая задача? Разберём вашу ситуацию и предложим первый шаг.</p><button class="button button-dark js-open-form" data-service="Другая задача / консультация" type="button">Обсудить задачу</button></div>
     </section>
+    <a class="imena-industry-strip imena-industry-strip--agriculture" href="/expertise/agro/" aria-label="Отраслевая экспертиза: Агробизнес"><img src="/assets/hero-agriculture.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><span>Агробизнес <i aria-hidden="true">↗</i></span></a>
     <section class="ip-home-block ip-home-expertise"><div><p class="ip-kicker">ОТРАСЛЕВАЯ ЭКСПЕРТИЗА</p><h2>Знаем контекст вашего бизнеса.</h2><p>Выберите отрасль, чтобы увидеть релевантные решения.</p><a class="button button-ghost" href="/expertise/">Вся экспертиза <span aria-hidden="true">↗</span></a></div><div class="ip-home-list"><a class="ip-link" href="/expertise/manufacturing/">Производство <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/agro/">Агробизнес <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/retail/">Ритейл <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/technology/">IT и технологии <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/logistics/">Транспорт и сервис <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/education/">Образование <span aria-hidden="true">↗</span></a></div></section><section class="recruiting section-light" id="recruiting">
       <p class="section-number">06 / Рекрутинг</p>
       <div class="recruiting-title">
@@ -590,6 +598,6 @@
   
   
 
-  <script defer src="/assets/imena-events.js?v=1"></script><script defer src="/assets/imena-panorama.js?v=1"></script><script src="./script.js?v=20261229-product"></script>
+  <script defer src="/assets/imena-events.js?v=1"></script><script defer src="/assets/imena-panorama.js?v=2"></script><script src="./script.js?v=20261229-product"></script>
 </body>
 </html>
