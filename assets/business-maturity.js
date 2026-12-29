@@ -161,6 +161,7 @@ principlesNode.addEventListener('change', (event) => {
   progress.value = total;
   progressCount.textContent = `${total} из ${totalCriteria}`;
   progress.setAttribute('aria-valuenow', String(total));
+  if (currentResult) renderResult(false);
 });
 
 function assess() {
@@ -205,7 +206,8 @@ function assess() {
 const showResultButton = document.querySelector('#assessment-show-result');
 let currentResult = null;
 
-showResultButton.addEventListener('click', () => {
+const reviewLink = document.querySelector('#assessment-review-link');
+function renderResult(scroll = true) {
   currentResult = assess();
   document.querySelector('#assessment-result-level').textContent = `${currentResult.level.title} · ${currentResult.score}/100`;
   document.querySelector('#assessment-result-description').textContent = currentResult.level.description;
@@ -229,8 +231,10 @@ showResultButton.addEventListener('click', () => {
   gate.hidden = false;
   showResultButton.disabled = true;
   showResultButton.textContent = 'Результат сформирован';
-  resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
+  if (reviewLink) reviewLink.href = '#assessment-lead-gate';
+  if (scroll) resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+showResultButton.addEventListener('click', () => renderResult());
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
