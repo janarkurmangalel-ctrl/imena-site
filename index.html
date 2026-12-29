@@ -102,8 +102,14 @@
   <link rel="stylesheet" href="/assets/privacy.css?v=1">
   <script defer src="/assets/privacy.js?v=1"></script>
   <style>
-    .hero .hero-mission{max-width:680px;margin:0 0 28px;color:var(--lime);font-size:clamp(21px,2.35vw,34px);line-height:1.24;font-weight:650;letter-spacing:-.025em;text-transform:none;text-wrap:balance}
-    @media(max-width:580px){.hero .hero-mission{font-size:clamp(19px,5.1vw,25px);margin-bottom:20px;line-height:1.28}}
+    .hero .hero-mission{max-width:660px;margin:0 0 30px;color:var(--lime);text-transform:none;letter-spacing:-.035em;line-height:1.16;font-weight:600}
+    .hero .hero-mission strong{display:block;font-weight:650;font-size:clamp(26px,2.7vw,39px)}
+    .hero .hero-mission span{display:block;margin-top:6px;color:#f6f3ee;font-size:clamp(17px,1.65vw,23px);font-weight:450;letter-spacing:-.015em;line-height:1.28}
+    .hero .hero-copy h1{font-size:clamp(42px,4.65vw,76px);line-height:1.01;letter-spacing:-.055em;max-width:760px;margin-bottom:24px;text-wrap:balance}
+    .hero .hero-copy .hero-lead{font-size:clamp(16px,1.4vw,21px);line-height:1.5;margin-bottom:28px;letter-spacing:-.015em}
+    .hero .hero-copy .hero-actions{gap:14px;flex-wrap:wrap}
+    @media(max-width:900px){.hero .hero-copy h1{font-size:clamp(40px,7vw,64px)}}
+    @media(max-width:580px){.hero .hero-mission{margin-bottom:24px}.hero .hero-mission strong{font-size:clamp(24px,7vw,31px)}.hero .hero-mission span{font-size:clamp(16px,4.5vw,20px)}.hero .hero-copy h1{font-size:clamp(36px,9.7vw,54px)}}
   </style>
 </head>
 <body>
@@ -129,9 +135,9 @@
     <section class="hero section-dark">
       <div class="glow glow-one"></div>
       <div class="hero-copy reveal">
-        <p class="eyebrow hero-mission">Открывая новые имена в Казахстане и Центральной Азии</p>
+        <p class="eyebrow hero-mission"><strong>Открывая новые имена</strong><span>в Казахстане и Центральной Азии</span></p>
         <h1>Помогаем бизнесу находить сильных людей и <span>выстраивать работающий HR</span></h1>
-        <p class="hero-lead">Четыре направления для бизнеса: кадровый аутсорсинг, подбор персонала, цифровая трансформация и HR-бренд.</p>
+        <p class="hero-lead">Пять направлений для бизнеса: кадровый аутсорсинг, подбор персонала, цифровая трансформация, HR-бренд и HR-консалтинг.</p>
         <div class="hero-actions">
           <button class="button js-open-form" type="button">Обсудить задачу бизнеса</button>
           <button class="button button-ghost js-open-resume" type="button">Отправить резюме</button>

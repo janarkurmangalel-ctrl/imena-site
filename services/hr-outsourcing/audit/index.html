@@ -12,6 +12,7 @@
 .audit-page .audit-result-score[data-risk=green]{color:#a8e66b}.audit-page .audit-result-score[data-risk=yellow]{color:#ffd166}.audit-page .audit-result-score[data-risk=red]{color:#ff8178}.audit-page .audit-roadmap{margin:25px 0}.audit-page #roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.audit-page .audit-roadmap-item{border:1px solid #3b3b3b;padding:16px;border-radius:8px}.audit-page .audit-roadmap-item>strong{color:var(--lime);font-size:14px}.audit-page .audit-roadmap-item h3{font-size:18px;margin:7px 0}.audit-page .audit-roadmap-item p{color:#ccc;font-size:14px;line-height:1.5;margin:0}.audit-page .audit-conversion{margin:30px 0 0;padding:24px 20px;background:#1d250e;border-left:2px solid var(--lime);border-radius:6px}.audit-page .audit-conversion h2{font-size:clamp(26px,4vw,40px);margin-top:8px}.audit-page #result-offer{color:var(--lime)}@media(max-width:650px){.audit-page #roadmap{grid-template-columns:1fr}}@media print{.audit-page,.audit-page .audit-card{background:#fff!important;color:#111!important}.audit-page main{padding:0;max-width:none}.audit-page .site-header,.audit-page footer,.audit-page .back-link,.audit-page .audit-actions,.audit-page #retry,.audit-page #audit-status,.audit-page .audit-conversion{display:none!important}.audit-page .audit-card{border:0;padding:0}.audit-page p,.audit-page li,.audit-page strong,.audit-page .audit-bar-label,.audit-page summary,.audit-page h2,.audit-page h3,.audit-page .audit-roadmap-item p{color:#111!important}.audit-page .audit-result-score{color:#111!important}.audit-page .audit-list li,.audit-page .audit-roadmap-item{break-inside:avoid}.audit-page .audit-bar i{background:#777!important}}</style>
   <link rel="stylesheet" href="/assets/privacy.css?v=1">
   <script defer src="/assets/privacy.js?v=1"></script>
+<style>.audit-page .audit-contact-box{border-top:1px solid #3d4235;margin-top:30px;padding-top:28px;scroll-margin-top:100px}.audit-page .audit-contact-box h2{font-size:clamp(24px,3.4vw,38px)}.audit-page .audit-contact-box .audit-consent{display:flex;align-items:flex-start;gap:9px}.audit-page .audit-contact-box .audit-consent input{flex:none}.audit-page .audit-contact-box .audit-consent span{display:inline}@media print{.audit-page .audit-contact-box,.imena-cookie{display:none!important}}</style>
 </head>
 <body class="audit-page">
 <header class="site-header"><a class="brand" href="../../../" aria-label="ИМЕНА — главная"><span>ИМЕНА</span><i></i></a><div class="header-actions"><a class="button button-small" href="../">Кадровый аутсорсинг</a></div></header>
@@ -19,21 +20,13 @@
 <a class="back-link" href="../">← К кадровому аутсорсингу</a>
 <p class="eyebrow" style="margin-top:22px">ИМЕНА · Экспресс-диагностика</p>
 <h1>Готов ли ваш бизнес к <span>кадровой проверке?</span></h1>
-<p class="audit-lead">Пройдите 18 вопросов и сразу получите оценку кадрового делопроизводства, точки риска и рекомендации. Без загрузки документов и данных сотрудников.</p>
+<p class="audit-lead">Пройдите чек-лист из 18 вопросов самостоятельно. Сразу получите степень кадрового риска, рекомендации и план на 90 дней. Без загрузки документов, контактов или данных сотрудников.</p>
 <section class="audit-card" id="quiz">
  <div class="audit-meta" id="progress-label" aria-live="polite"></div><progress id="progress" max="18" value="0" aria-label="Прогресс аудита"></progress>
  <form id="audit-form" novalidate>
  <div id="questions"></div>
- <div id="contact-step" hidden>
-   <p class="eyebrow">Ваш результат экспресс-аудита</p>
-   <div class="audit-result-score" id="preview-score"></div><h2 id="preview-level"></h2><p id="preview-note" class="audit-lead"></p>
-   <h2>Получите персональный план действий</h2>
-   <p class="audit-lead">Оставьте контакт компании, чтобы открыть подробную расшифровку, рекомендации и план устранения рисков. ИМЕНА получит ваши ответы и сможет помочь с дальнейшими шагами.</p>
-   <div class="audit-fields"><label>Имя<input name="name" required maxlength="100" autocomplete="given-name"></label><label>Компания<input name="company" required maxlength="150" autocomplete="organization"></label><label>Количество сотрудников в штате<input name="staff_count" type="number" required min="0" max="1000000" step="1" inputmode="numeric"></label><label>Телефон<input name="phone" type="tel" required maxlength="50" autocomplete="tel" placeholder="+7 700 000 00 00"></label></div>
-   <label class="audit-consent"><input type="checkbox" name="consent" required>Согласен(на) на сбор и обработку указанных контактных данных и ответов HR-агентством ИМЕНА, передачу в CRM Bitrix24 для обработки результата и связи по услуге.<span> Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label>
-   <p class="audit-fineprint">Не указывайте в ответах персональные данные сотрудников. Результат — предварительная самооценка, не заключение аудитора.</p>
- </div>
- <div class="audit-actions"><button class="button button-ghost" id="prev" type="button" hidden>Назад</button><button class="button" id="next" type="button">Далее</button><button class="button" id="finish" type="submit" hidden>Получить план действий</button></div>
+
+ <div class="audit-actions"><button class="button button-ghost" id="prev" type="button" hidden>Назад</button><button class="button" id="next" type="button">Далее</button></div>
  <p id="quiz-error" class="error" role="alert"></p>
  </form>
 </section>
@@ -42,10 +35,13 @@
  <div class="audit-blocks" id="result-blocks"></div>
  <h2>Что проверить в первую очередь</h2><ul class="audit-list" id="result-gaps"></ul>
  <details><summary>Все мои ответы и рекомендации</summary><ul class="audit-list" id="result-answers"></ul></details>
- <p id="audit-status" role="status" aria-live="polite"></p><button class="button button-ghost" type="button" id="retry" hidden>Повторить отправку результата</button>
+
  <div class="audit-roadmap"><h2>Ваш план 30 / 60 / 90</h2><div id="roadmap"></div></div>
  <div class="audit-conversion"><p class="eyebrow" id="conversion-label">Следующий шаг</p><h2 id="conversion-heading"></h2><p id="conversion-copy" class="audit-lead"></p><p id="result-offer" class="audit-fineprint">Первым 10 компаниям при договоре и оплате первого месяца до 31 января 2027 — стратегическая сессия по HR (до 4-х часов) в подарок.</p></div>
- <div class="audit-actions"><a class="button" id="result-cta" href="../../../?request=1&amp;service=%D0%9A%D0%B0%D0%B4%D1%80%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B0%D1%83%D1%82%D1%81%D0%BE%D1%80%D1%81%D0%B8%D0%BD%D0%B3#contact">Записаться на консультацию</a><button class="button button-ghost" type="button" id="print-report">Сохранить / распечатать отчёт</button><button class="button button-ghost" type="button" id="restart">Пройти заново</button></div>
+ <div class="audit-actions"><a class="button" id="result-cta" href="#contact-step">Записаться на консультацию</a><button class="button button-ghost" type="button" id="print-report">Сохранить / распечатать отчёт</button><button class="button button-ghost" type="button" id="restart">Пройти заново</button></div>
+ <div id="contact-step" class="audit-contact-box"><h2>Хотите разобрать результат с экспертом?</h2><p class="audit-lead">Результат уже доступен. Если хотите, отправьте ответы в ИМЕНА и запишитесь на консультацию по кадровым рискам.</p><form id="audit-contact-form">   <div class="audit-fields"><label>Имя<input name="name" required maxlength="100" autocomplete="given-name"></label><label>Компания<input name="company" required maxlength="150" autocomplete="organization"></label><label>Количество сотрудников в штате<input name="staff_count" type="number" required min="0" max="1000000" step="1" inputmode="numeric"></label><label>Телефон<input name="phone" type="tel" required maxlength="50" autocomplete="tel" placeholder="+7 700 000 00 00"></label></div>
+   <label class="audit-consent"><input type="checkbox" name="consent" required>Согласен(на) на сбор и обработку указанных контактных данных и ответов HR-агентством ИМЕНА, передачу в CRM Bitrix24 для обработки результата и связи по услуге.<span> Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label>
+   <p class="audit-fineprint">Не указывайте в ответах персональные данные сотрудников. Результат — предварительная самооценка, не заключение аудитора.</p><div class="audit-actions"><button class="button" id="finish" type="submit">Отправить результат и записаться ↗</button><button class="button button-ghost" type="button" id="retry" hidden>Повторить отправку результата</button></div><p id="audit-status" role="status" aria-live="polite"></p></form></div>
  <p class="audit-fineprint">Оценка основана только на ваших ответах. «Не знаю» означает необходимость проверки, а не подтверждённое нарушение. Размеры рисков и ответственность зависят от фактов и законодательства. Для юридически значимого вывода нужен аудит документов.</p>
 </section>
 <p class="audit-sources">Ориентиры для проверки: <a href="https://adilet.zan.kz/rus/docs/K1500000414" target="_blank" rel="noopener noreferrer">Трудовой кодекс РК</a> · <a href="https://www.gov.kz/situations/322/831?lang=ru" target="_blank" rel="noopener noreferrer">Правила внесения сведений в ЕСУТД</a> · <a href="https://adilet.zan.kz/rus/docs/Z1300000094" target="_blank" rel="noopener noreferrer">Закон о персональных данных</a>.</p>
@@ -57,14 +53,12 @@
 <script>
 (function(){
 const api=window.IMENA_KDP;if(!api)return;
-const form=document.getElementById('audit-form'), questions=document.getElementById('questions'), contact=document.getElementById('contact-step'), progress=document.getElementById('progress'), label=document.getElementById('progress-label'), error=document.getElementById('quiz-error'), quiz=document.getElementById('quiz'), result=document.getElementById('result'), status=document.getElementById('audit-status'), retry=document.getElementById('retry');
+const quizForm=document.getElementById('audit-form'), form=document.getElementById('audit-contact-form'), questions=document.getElementById('questions'), contact=document.getElementById('contact-step'), progress=document.getElementById('progress'), label=document.getElementById('progress-label'), error=document.getElementById('quiz-error'), quiz=document.getElementById('quiz'), result=document.getElementById('result'), status=document.getElementById('audit-status'), retry=document.getElementById('retry');
 const groups=api.groups, answers={};let step=0,payload=null,sending=false,sent=false;
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
 function showStep(){
- error.textContent='';questions.replaceChildren();const last=step===groups.length;
- contact.hidden=!last;document.getElementById('prev').hidden=step===0;document.getElementById('next').hidden=last;document.getElementById('finish').hidden=!last;
- progress.max=api.total;progress.value=Object.keys(answers).length;label.textContent=last?'Финальный шаг · контакты':'Блок '+(step+1)+' из '+groups.length+' · '+Object.keys(answers).length+' из '+api.total+' ответов';
- if(last){const preview=api.evaluate(answers);const ps=document.getElementById('preview-score');ps.textContent=preview.score+'%';ps.dataset.risk=preview.risk;document.getElementById('preview-level').textContent=preview.level;document.getElementById('preview-note').textContent='Выявлено пунктов для проверки: '+preview.gaps.length+'. Приоритетных: '+preview.critical+'. Это предварительная самооценка, а не подтверждённые нарушения.';return;}
+ error.textContent='';questions.replaceChildren();document.getElementById('prev').hidden=step===0;document.getElementById('next').textContent=step===groups.length-1?'Посмотреть результат ↗':'Далее';
+ progress.max=api.total;progress.value=Object.keys(answers).length;label.textContent='Блок '+(step+1)+' из '+groups.length+' · '+Object.keys(answers).length+' из '+api.total+' ответов';
  const group=groups[step];questions.append(el('h2',group.title));
  group.items.forEach(item=>{
   const field=el('fieldset'), legend=el('legend',item.q), choices=el('div',undefined,'choices');field.append(legend,choices);
@@ -75,7 +69,7 @@ function showStep(){
   });questions.append(field);
  });
 }
-document.getElementById('next').onclick=()=>{const missing=groups[step].items.find(i=>!answers[i.id]);if(missing){error.textContent='Ответьте на каждый вопрос. Если не уверены, выберите «Не знаю».';questions.querySelector('input[name="'+missing.id+'"]').focus();return}step++;showStep();quiz.scrollIntoView({block:'start',behavior:'smooth'});};
+document.getElementById('next').onclick=()=>{const missing=groups[step].items.find(i=>!answers[i.id]);if(missing){error.textContent='Ответьте на каждый вопрос. Если не уверены, выберите «Не знаю».';questions.querySelector('input[name="'+missing.id+'"]').focus();return}step++;if(step===groups.length){showResults(api.evaluate(answers));return}showStep();quiz.scrollIntoView({block:'start',behavior:'smooth'});};
 document.getElementById('prev').onclick=()=>{if(step>0){step--;showStep();quiz.scrollIntoView({block:'start',behavior:'smooth'});}};
 function showResults(e){
  document.getElementById('result-score').textContent=e.score+'%';document.getElementById('result-score').dataset.risk=e.risk;document.getElementById('result-level').textContent=e.level;document.getElementById('result-summary').textContent=e.gaps.length?'Пунктов для проверки: '+e.gaps.length+'. Приоритетных: '+e.critical+'. Не подтверждено ответами: '+e.unknown+'.':'По вашим ответам явных пробелов не выявлено. Подтвердите оценку проверкой документов.';
@@ -90,12 +84,13 @@ function showResults(e){
 }
 async function send(){
  if(sending||sent||!payload)return;sending=true;retry.hidden=true;status.textContent='Передаём результаты в ИМЕНА…';
- try{const response=await fetch('/api/kdp-audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.ok)throw Error('NOT_CONFIRMED');sent=true;status.textContent='Результаты переданы в ИМЕНА. Спасибо!';}
+ try{const response=await fetch('/api/kdp-audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.ok)throw Error('NOT_CONFIRMED');sent=true;document.getElementById('finish').disabled=true;status.textContent='Результаты переданы в ИМЕНА. Спасибо!';}
  catch{status.textContent='Результат на экране готов, но отправка в ИМЕНА пока не подтверждена. Можно повторить отправку или записаться на консультацию.';retry.hidden=false;}
  finally{sending=false;}
 }
-form.addEventListener('submit',e=>{e.preventDefault();if(step!==groups.length||sending)return;for(const input of contact.querySelectorAll('input')){if(!input.checkValidity()){input.reportValidity();return}}const fields=Object.fromEntries(new FormData(form));const id=window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);const tags=new URLSearchParams(location.search);payload={request_id:id,name:fields.name,company:fields.company,phone:fields.phone,staff_count:fields.staff_count,consent:fields.consent,answers:{...answers},utm_source:tags.get('utm_source')||'',utm_medium:tags.get('utm_medium')||'',utm_campaign:tags.get('utm_campaign')||''};const assessment=api.evaluate(answers);showResults(assessment);send();});
-document.getElementById('print-report').onclick=()=>{document.getElementById('result-answers').closest('details').open=true;window.print();};retry.onclick=send;document.getElementById('restart').onclick=()=>{if(sending)return;Object.keys(answers).forEach(k=>delete answers[k]);form.reset();step=0;payload=null;sent=false;status.textContent='';retry.hidden=true;result.hidden=true;quiz.hidden=false;showStep();quiz.scrollIntoView({block:'start',behavior:'smooth'});};
+quizForm.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('submit',e=>{e.preventDefault();if(step!==groups.length||sending||sent)return;for(const input of contact.querySelectorAll('input')){if(!input.checkValidity()){input.reportValidity();return}}const fields=Object.fromEntries(new FormData(form));const id=window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);const tags=new URLSearchParams(location.search);payload={request_id:id,name:fields.name,company:fields.company,phone:fields.phone,staff_count:fields.staff_count,consent:fields.consent,answers:{...answers},utm_source:tags.get('utm_source')||'',utm_medium:tags.get('utm_medium')||'',utm_campaign:tags.get('utm_campaign')||''};send();});
+document.getElementById('print-report').onclick=()=>{document.getElementById('result-answers').closest('details').open=true;window.print();};retry.onclick=send;document.getElementById('restart').onclick=()=>{if(sending)return;Object.keys(answers).forEach(k=>delete answers[k]);form.reset();quizForm.reset();document.getElementById('finish').disabled=false;step=0;payload=null;sent=false;status.textContent='';retry.hidden=true;result.hidden=true;quiz.hidden=false;showStep();quiz.scrollIntoView({block:'start',behavior:'smooth'});};
 showStep();
 })();
 </script>
