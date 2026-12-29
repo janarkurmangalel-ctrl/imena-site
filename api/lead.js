@@ -64,6 +64,23 @@ module.exports = async function handler(req, res) {
       ? assessment.answers.slice(0, 42).map((item) => clean(item, 220)).filter(Boolean)
       : [];
     const isAssessment = service === 'Диагностика зрелости бизнеса: люди, процессы, технологии и ИИ';
+    const hrAnswers = body.hr_diagnostic;
+    const isHrDiagnostic = service === 'HR-консалтинг' && hrAnswers !== undefined;
+    const hrDimensions = [{"title":"Стратегия и цели","qs":["Цели бизнеса переведены в конкретные задачи подразделений.","Руководители понимают, какие результаты ждёт от них собственник.","План численности и компетенций связан с планами роста бизнеса."]},{"title":"Структура и ответственность","qs":["У ключевых ролей есть понятные зоны ответственности и полномочия.","Решения принимаются на нужном уровне без постоянного согласования с собственником.","Нет регулярного дублирования функций и конфликтов между подразделениями."]},{"title":"Команда и компетенции","qs":["Есть чёткие критерии подбора для ключевых должностей.","Новые сотрудники проходят адаптацию с понятными результатами.","Руководители регулярно работают с дефицитом компетенций и преемственностью."]},{"title":"Эффективность и ФОТ","qs":["Результативность ключевых ролей измеряется конкретными показателями.","Руководители знают затраты на персонал и связь ФОТ с результатами бизнеса.","Мотивация стимулирует нужные бизнесу результаты, а не просто выполнение действий."]},{"title":"Лидерство и изменения","qs":["Руководители регулярно обсуждают результаты и обратную связь с сотрудниками.","Изменения имеют ответственного, сроки, ресурсы и критерии успеха.","После внедрения изменений команда закрепляет новые правила работы и проверяет эффект."]}];
+    const hrChoices = ["Нет / не выполняется","Есть эпизодически","Работает частично","Работает регулярно"];
+    if (isHrDiagnostic && (!Array.isArray(hrAnswers) || hrAnswers.length !== 15 || hrAnswers.some(v => !Number.isInteger(v) || v < 0 || v > 3) || !/^\d+$/.test(staffCount) || Number(staffCount) < 1 || Number(staffCount) > 1000000 || !company)) {
+      return reply(res, 400, { ok: false, message: 'Завершите HR-диагностику, укажите компанию и численность штата.' });
+    }
+    const hrTotal = isHrDiagnostic ? Math.round(hrAnswers.reduce((acc, v) => acc + v, 0) / 45 * 100) : null;
+    const hrComment = isHrDiagnostic ? [
+      'HR-ПУЛЬС БИЗНЕСА — первичная самооценка ИМЕНА',
+      'Общий результат: ' + hrTotal + '/100',
+      'Численность штата: ' + staffCount,
+      ...hrDimensions.flatMap((d,i) => [
+        d.title + ': ' + Math.round(hrAnswers.slice(i*3,i*3+3).reduce((acc,v)=>acc+v,0)/9*100) + '%',
+        ...d.qs.map((q,j)=>'• ' + q + ' — ' + hrChoices[hrAnswers[i*3+j]])
+      ])
+    ].join('\n').slice(0,6000) : '';
 
     if (!name || !phone || !['on', 'yes'].includes(consent)) {
       return reply(res, 400, { ok: false, message: 'Заполните имя, телефон и подтвердите согласие.' });
@@ -95,7 +112,7 @@ module.exports = async function handler(req, res) {
     ].filter(Boolean).join('\n');
 
     const staffNote = isOutsourcing && staffCount ? `Количество сотрудников в штате: ${Number(staffCount)}` : '';
-    const leadComment = [assessmentComment || recruitingNote, staffNote].filter(Boolean).join('\n');
+    const leadComment = [assessmentComment || hrComment || recruitingNote, staffNote].filter(Boolean).join('\n');
 
     const fields = {
       TITLE: leadTitle.slice(0, 200),
