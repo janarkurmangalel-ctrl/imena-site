@@ -142,7 +142,13 @@
     .hero .hero-mission span{display:block;margin-top:6px;color:#f6f3ee;font-size:clamp(17px,1.65vw,23px);font-weight:450;letter-spacing:-.015em;line-height:1.28}
     .hero .hero-copy h1{font-size:clamp(42px,4.65vw,76px);line-height:1.01;letter-spacing:-.055em;max-width:760px;margin-bottom:24px;text-wrap:balance}
     .hero .hero-copy .hero-lead{font-size:clamp(16px,1.4vw,21px);line-height:1.5;margin-bottom:28px;letter-spacing:-.015em}
-    .hero .hero-copy .hero-actions{gap:14px;flex-wrap:wrap}
+    .hero .hero-copy .hero-actions{gap:12px;flex-wrap:wrap}
+    .hero .hero-audit-link{gap:12px;padding:12px 22px;min-height:52px;line-height:1.22;color:#F2DFC0;border-color:#D1B680;box-shadow:none;text-align:left;font-weight:650}
+    .hero .hero-audit-link span{flex:none;font-size:19px}
+    .hero .hero-audit-link:hover,.hero .hero-audit-link:focus-visible{color:#111;background:#E6D4AF;border-color:#E6D4AF;box-shadow:none}
+    .hero .hero-resume-link{flex-basis:100%;width:fit-content;max-width:100%;padding:4px 0;border:0;background:transparent;color:#C1C1C1;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left;font-size:14px}
+    .hero .hero-resume-link:hover,.hero .hero-resume-link:focus-visible{color:var(--lime)}
+    @media(max-width:580px){.hero .hero-copy .hero-actions .button{width:100%;justify-content:space-between}.hero .hero-resume-link{flex-basis:auto;min-height:36px}}
     @media(max-width:900px){.hero .hero-copy h1{font-size:clamp(40px,7vw,64px)}}
     @media(max-width:580px){.hero .hero-mission{margin-bottom:24px}.hero .hero-mission strong{font-size:clamp(24px,7vw,31px)}.hero .hero-mission span{font-size:clamp(16px,4.5vw,20px)}.hero .hero-copy h1{font-size:clamp(36px,9.7vw,54px)}}
   </style>
@@ -175,7 +181,8 @@
         <p class="hero-lead">Пять направлений для бизнеса: кадровый аутсорсинг, подбор персонала, цифровая трансформация, HR-бренд и HR-консалтинг.</p>
         <div class="hero-actions">
           <button class="button js-open-form" type="button">Обсудить задачу бизнеса</button>
-          <button class="button button-ghost js-open-resume" type="button">Отправить резюме</button>
+          <a class="button button-ghost hero-audit-link" href="/assessment/">Пройти аудит цифровой зрелости <span aria-hidden="true">↗</span></a>
+          <button class="hero-resume-link js-open-resume" type="button">Отправить резюме</button>
         </div>
       </div>
       <div class="hero-portrait reveal">
