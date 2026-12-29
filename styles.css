@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap');
 :root {
   --black: #000;
   --ink: #101010;
@@ -1267,3 +1268,49 @@ footer > .footer-contacts span { overflow-wrap: anywhere; }
 .position-list.position-list-links li a span {font-size:.85em;font-weight:700;flex-shrink:0}
 .position-list.position-list-links li a:focus-visible {outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:600px){.position-list.position-list-links li a {padding:14px 18px}.position-list.position-list-links li:hover{transform:none}}
+
+
+/* IMENA editorial system: one type family, calm hierarchy and deliberate accents. */
+:root{--imena-font:Manrope,Inter,"Helvetica Neue",Arial,sans-serif;--imena-champagne:#E6D4AF;--imena-paper:#f6f3ee}
+html body,html body.hr-consulting-page,html body.digital-transformation-page{font-family:var(--imena-font);letter-spacing:-.012em;line-height:1.55}
+html body :is(button,input,select,textarea){font-family:var(--imena-font)}
+html body :is(h1,h2,h3,h4){font-family:var(--imena-font);text-wrap:balance}
+html body.digital-transformation-page main :is(h1,h2,h3,h4),
+html body .digital-transform-panel .digital-transform-copy>h3,
+html body .home-bitrix-offer .home-bitrix-offer-copy>h2,
+html body .digital-transform-panel .digital-certificate h4,
+html body.digital-transformation-page .imena-footer-directory h2{font-family:var(--imena-font);font-weight:650;letter-spacing:-.035em}
+html body .section-heading h2,html body .trusted-heading h2,html body .manifesto h2,html body .recruiting-title h2,html body .cta h2{font-size:clamp(38px,5.2vw,76px);line-height:1.04;letter-spacing:-.055em;font-weight:680}
+html body #approach .section-heading h2{font-size:clamp(36px,4.65vw,72px)}
+html body .section-heading{gap:clamp(22px,4vw,58px);margin-bottom:clamp(35px,5vw,68px)}
+html body .section-heading>p{font-size:clamp(16px,1.4vw,18px);line-height:1.6;letter-spacing:-.01em}
+html body .section-number,html body .eyebrow:not(.hero-mission){font-weight:650;letter-spacing:.105em}
+html body .section-dark{background-image:radial-gradient(ellipse 52% 60% at 6% 8%,rgba(216,255,0,.025),transparent 75%)}
+html body :is(.section-light,.problems,.case-study,.founder-section){background-image:none}
+html body .glow-one{opacity:.25}
+html body h1 span,html body .recruiting-title h2 span,html body .case-result strong,html body .eyebrow{ text-shadow:none }
+html body .button{font-weight:650;box-shadow:none;letter-spacing:-.01em}
+html body .button:is(:hover,:focus-visible){box-shadow:none}
+html body #services .service-list .primary-service h3{font-weight:680;font-size:clamp(29px,3.7vw,51px);letter-spacing:-.045em;line-height:1.1}
+html body #services .service-list .primary-service p{font-size:clamp(15px,1.2vw,17px);line-height:1.6}
+html body .audit-page{font-family:var(--imena-font)}
+html body.audit-page .audit-card{border-radius:12px;border-color:#3d3a33;background:#151512}
+html body.audit-page .choice{border-radius:8px}
+html body.audit-page .audit-lead{line-height:1.65}
+html body.digital-assessment-page .digital-assessment{background:#f6f3ee}
+html body.digital-assessment-page .assessment-progress-card{top:88px}
+html body.digital-assessment-page .assessment-show-result-wrap .assessment-submit{background:#23261b!important;color:#f6f3ee!important;border:1px solid #23261b;min-height:52px}
+html body.digital-assessment-page .assessment-show-result-wrap .assessment-submit:is(:hover,:focus-visible):not(:disabled){background:#d8ff00!important;color:#121212!important;border-color:#596600}
+html body.digital-assessment-page .assessment-show-result-wrap .assessment-submit:disabled{opacity:.55;cursor:default}
+html body.digital-assessment-page .assessment-gate .assessment-submit{background:#e6d4af!important;color:#242117!important}
+html body.digital-assessment-page :is(#digital-assessment,#assessment-result,#assessment-lead-gate){scroll-margin-top:96px}
+html body.digital-assessment-page .assessment-principle{border-radius:12px}
+html body.digital-assessment-page .assessment-item{font-size:15px;line-height:1.55;border-radius:8px}
+html body.digital-assessment-page .assessment-principle legend{font-weight:680}
+@media(max-width:600px){
+ html body #services .service-list .primary-service h3{font-size:clamp(25px,6.5vw,36px)}
+ html body.digital-assessment-page .assessment-progress-card{top:70px}
+ html body.digital-assessment-page .assessment-item{font-size:14px}
+ html body .section-heading h2,html body .trusted-heading h2,html body .manifesto h2,html body .recruiting-title h2,html body .cta h2{font-size:clamp(34px,8.5vw,48px)}
+}
+@media print{html body.audit-page .audit-card{background:white!important}}
