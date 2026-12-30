@@ -179,6 +179,19 @@ main>.trusted,main>.services,main>.case-study,main>.founder-section,main>.cta{pa
 .imena-industry-pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.imena-industry-pair .imena-industry-strip{height:120px;min-height:0;margin:0;display:block}.imena-industry-pair .imena-industry-strip img{height:100%;width:100%;object-fit:cover}.imena-founder-compact .founder-grid{align-items:start;gap:clamp(24px,5vw,60px)}.imena-founder-compact h2{margin-bottom:12px}.imena-founder-links{display:flex;flex-wrap:wrap;gap:14px 24px}.imena-founder-links a{margin:0}.imena-footer-directory button{background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer}.imena-footer-directory button:hover{text-decoration:underline}
 @media(max-width:900px){.imena-cases-compact .imena-case-grid{grid-template-columns:1fr}.imena-cases-compact .case-result strong{font-size:clamp(36px,6vw,56px)}}@media(max-width:600px){.imena-proof-grid{grid-template-columns:1fr;gap:16px}.imena-proof-grid>div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding-top:12px}.imena-proof-grid strong{font-size:51px}.imena-proof-grid p{margin:0}.imena-industry-pair{grid-template-columns:1fr}.imena-industry-pair .imena-industry-strip{height:94px}#services .home-bitrix-offer{padding:18px}#services .imena-recruiting-shortcut{text-align:left;padding-left:0}}
 </style>
+<style id="imena-industry-open-style">
+#industry-expertise.imena-industry-open{display:block;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+#industry-expertise h2{margin:0 0 clamp(24px,4vw,45px)}
+.imena-industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(22px,3.5vw,52px);row-gap:22px}
+.imena-industry-grid article{border-top:1px solid #77715e;padding:21px 0 12px;min-width:0}
+#industry-expertise .imena-industry-grid h3{font-size:clamp(22px,2.2vw,32px);line-height:1.15;letter-spacing:-.035em;color:#e6d4af;margin:0 0 12px;font-weight:650}
+#industry-expertise .imena-industry-grid p{font-size:16px;color:#d2d0c8;margin:0;line-height:1.55}
+#industry-expertise .imena-industry-pair{margin-top:28px}
+#industry-expertise .imena-industry-strip{cursor:default}
+#industry-expertise .imena-industry-strip img{transition:none;transform:none}
+@media(max-width:950px){.imena-industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.imena-industry-grid{grid-template-columns:1fr;row-gap:10px}.imena-industry-grid article{padding:16px 0 12px}#industry-expertise .imena-industry-pair{margin-top:20px}}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -370,7 +383,18 @@ main>.trusted,main>.services,main>.case-study,main>.founder-section,main>.cta{pa
         <div class="case-result digital-case-result"><strong>5 юрлиц</strong><span>в единой управленческой отчётности</span></div>
         <p class="imena-case-summary">Объединили данные Adesk и 1С: руководители видят оборот, прибыль, рентабельность и долю ФОТ в динамике.</p><a class="ip-case-link" href="/?request=1&amp;service=%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0&amp;utm_source=imena.kz&amp;utm_medium=internal&amp;utm_campaign=case_finance#contact">Хочу решить похожую задачу ↗</a></article></div></section>
 
-<section class="ip-home-block ip-home-expertise" id="industry-expertise"><div><h2>Отраслевая экспертиза</h2><a class="button button-ghost" href="/expertise/">Вся экспертиза <span aria-hidden="true">↗</span></a></div><div class="ip-home-list"><a class="ip-link" href="/expertise/retail/">Ритейл <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/technology/">IT и технологии <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/logistics/">Транспорт и сервис <span aria-hidden="true">↗</span></a><a class="ip-link" href="/expertise/education/">Образование <span aria-hidden="true">↗</span></a></div><div class="imena-industry-pair"><a class="imena-industry-strip imena-industry-strip--production" href="/expertise/manufacturing/" aria-label="Отраслевая экспертиза: Производство"><img src="/assets/hero-production.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><span>Производство <i aria-hidden="true">↗</i></span></a><a class="imena-industry-strip imena-industry-strip--agriculture" href="/expertise/agro/" aria-label="Отраслевая экспертиза: Агробизнес"><img src="/assets/hero-agriculture.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><span>Агробизнес <i aria-hidden="true">↗</i></span></a></div></section>
+<section class="ip-home-block ip-home-expertise imena-industry-open" id="industry-expertise" aria-labelledby="industry-title">
+<h2 id="industry-title">Отраслевая экспертиза</h2>
+<div class="imena-industry-grid">
+<article><h3>Производство</h3><p>Подбор рабочих специалистов и руководителей, организация смен, кадровая безопасность и KPI производственных команд.</p></article>
+<article><h3>Агробизнес и агрохимия</h3><p>Сезонные команды, организационная структура, автоматизация склада, продаж, заявок и управленческой отчётности.</p></article>
+<article><h3>Ритейл и торговля</h3><p>Массовый и управленческий подбор, укомплектованность торговых точек, адаптация, мотивация и удержание персонала.</p></article>
+<article><h3>IT и технологии</h3><p>Подбор IT-специалистов и руководителей, HR-стратегия, организационный дизайн, HR-бренд и автоматизация процессов.</p></article>
+<article><h3>Транспорт и сервис</h3><p>Подбор операционных команд, распределение ответственности, контроль укомплектованности, KPI и регулярное управление.</p></article>
+<article><h3>Образование</h3><p>Подбор руководителей, преподавателей и административных команд, кадровая система, организационная структура и адаптация.</p></article>
+</div>
+<div class="imena-industry-pair" aria-hidden="true"><div class="imena-industry-strip imena-industry-strip--production"><img src="/assets/hero-production.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div><div class="imena-industry-strip imena-industry-strip--agriculture"><img src="/assets/hero-agriculture.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div></div>
+</section>
 
 <section class="founder-section section-light imena-founder-compact" id="about"><div class="founder-grid"><div><p class="eyebrow">Основатель ИМЕНА</p><h2>Жанара Курмангаликызы</h2><p>HRD · HRBP · HR-консультант</p></div><div><p>Работаю на стыке HR, управления и технологий. Помогаю собственникам выстраивать сильные команды и управляемые бизнес-процессы.</p><div class="imena-founder-links"><a class="ip-case-link" href="/founder/">Профиль основателя ↗</a><a class="ip-case-link" href="/assets/IMENA-company-profile.pdf" download>Профиль компании (PDF) ↓</a><a class="ip-case-link" id="insights" href="/insights/">Материалы для руководителей ↗</a></div></div></div></section>
 
