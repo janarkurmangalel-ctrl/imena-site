@@ -193,6 +193,21 @@ main>.trusted,main>.services,main>.case-study,main>.founder-section,main>.cta{pa
 @media(max-width:600px){.imena-industry-grid{grid-template-columns:1fr;row-gap:10px}.imena-industry-grid article{padding:16px 0 12px}#industry-expertise .imena-industry-pair{margin-top:20px}}
 </style>
 <style id="imena-proof-four">#expertise-in-numbers .imena-proof-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px)}#expertise-in-numbers .imena-proof-grid strong{font-size:clamp(48px,6vw,92px);white-space:nowrap}#expertise-in-numbers .imena-proof-grid strong span{vertical-align:baseline}#expertise-in-numbers .imena-proof-grid p{max-width:240px}@media(max-width:900px){#expertise-in-numbers .imena-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#expertise-in-numbers .imena-proof-grid>div{display:block}#expertise-in-numbers .imena-proof-grid p{margin-top:8px}#expertise-in-numbers .imena-proof-grid strong{font-size:clamp(42px,10vw,65px)}}</style>
+<style id="imena-resume-header">
+.site-header .header-actions .js-open-resume{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;padding:0 16px;border:1px solid #b6a587;color:#f3e6cb;border-radius:7px;font-weight:650}
+.site-header .header-actions .js-open-resume:is(:hover,:focus-visible){border-color:var(--lime);color:var(--lime);box-shadow:none}
+@media (min-width:1151px) and (max-width:1320px){.site-header:has(.ip-test){padding-inline:22px;gap:14px}.site-header:has(.ip-test) nav{gap:13px}}
+@media (max-width:600px){
+.site-header:has(.ip-test){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:7px 9px;padding:8px 14px}
+.site-header:has(.ip-test) .brand{grid-row:1;grid-column:1;align-self:center}
+.site-header .header-actions{display:contents}
+.site-header:has(.ip-test) .menu-toggle{grid-row:1;grid-column:2;justify-self:end;min-height:30px}
+.site-header .header-actions .js-open-resume{grid-row:2;grid-column:1;width:100%;min-height:48px;font-size:12px;justify-self:stretch;padding:0 7px}
+.site-header .ip-test.ip-test-premium{grid-row:2;grid-column:2;width:100%;max-width:none;min-height:48px}
+html{scroll-padding-top:112px}
+.hero{padding-top:155px}
+}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -208,7 +223,7 @@ main>.trusted,main>.services,main>.case-study,main>.founder-section,main>.cta{pa
     </nav>
     <div class="header-actions">
       <button class="menu-toggle js-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Меню</button>
-      <button class="button button-ghost button-small js-open-resume" type="button">Резюме в базу</button>
+      <button class="button button-ghost button-small js-open-resume" type="button">Отправить резюме</button>
       <a class="ip-test ip-test-premium" href="/assessment/"><span class="ip-test-title">Пройти тест по определению цифровой зрелости бизнеса</span><span class="ip-test-time">(5 минут)</span><span class="ip-test-arrow" aria-hidden="true">↗</span></a>
     </div>
   </header>
