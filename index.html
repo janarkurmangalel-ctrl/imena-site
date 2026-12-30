@@ -156,7 +156,17 @@
   <style>
     #approach .section-heading h2{font-size:clamp(36px,4.65vw,76px);line-height:1.04;letter-spacing:-.055em;text-wrap:balance;overflow-wrap:break-word}
   </style>
-<link rel="stylesheet" href="/assets/imena-nda.css?v=1"></head>
+<link rel="stylesheet" href="/assets/imena-nda.css?v=1"><style id="imena-neural-style">
+.hero.imena-neural-hero{isolation:isolate;overflow:hidden;background:#080a08}
+.imena-neural-hero .imena-neural-field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.86;mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%)}
+.imena-neural-hero .hero-copy,.imena-neural-hero .hero-portrait{position:relative;z-index:1}
+.imena-neural-hero .hero-portrait .portrait-frame{background:#161713}
+.imena-neural-toggle{position:absolute;z-index:2;bottom:22px;left:var(--pad,24px);width:34px;height:34px;display:grid;place-items:center;border:1px solid #6d7154;border-radius:50%;color:#b8bd91;background:#0b0d09;cursor:pointer;font:14px/1 sans-serif}
+.imena-neural-toggle:hover,.imena-neural-toggle:focus-visible{color:#d8ff00;border-color:#d8ff00}
+@media(max-width:760px){.imena-neural-hero .imena-neural-field{opacity:.48;mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%)}.imena-neural-toggle{bottom:12px;width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.imena-neural-toggle{display:none}}
+</style>
+</head>
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="ИМЕНА — на главную">
@@ -177,7 +187,8 @@
   </header>
 
   <main id="top">
-    <section class="hero section-dark">
+    <section class="hero section-dark imena-neural-hero">
+      <canvas class="imena-neural-field" aria-hidden="true"></canvas>
       <div class="glow glow-one"></div>
       <div class="hero-copy reveal">
         <p class="eyebrow hero-mission"><strong>Открывая новые имена</strong><span>в Казахстане и Центральной Азии</span></p>
@@ -199,6 +210,7 @@
         </div>
         <p class="founder-role">Жанара Курмангаликызы — HRD и HRBP. Опыт в IT, агробизнесе, образовании и других отраслях.</p>
       </div>
+      <button type="button" class="imena-neural-toggle" aria-label="Приостановить анимацию фона" aria-pressed="false">Ⅱ</button>
       <div class="hero-index" aria-hidden="true">01</div>
     </section>
 
@@ -596,5 +608,15 @@
   
 
   <script defer src="/assets/imena-events.js?v=1"></script><script src="./script.js?v=20261229-product"></script>
+<script id="imena-neural-motion">
+(()=>{const c=document.querySelector('.imena-neural-field'),b=document.querySelector('.imena-neural-toggle');if(!c||!b)return;const x=c.getContext('2d');if(!x){b.hidden=true;return}const reduced=matchMedia('(prefers-reduced-motion: reduce)');let w=0,h=0,paths=[],frame=0,paused=false,visible=true,clock=0,last=0;
+function setup(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.7);w=r.width;h=r.height;c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);const count=w<700?12:22;paths=[];for(let i=0;i<count;i++){const y=(i+.5)*h/count,st=(i%5)*w*.045+w*.15,mid=w*(.39+(i%7)*.045),end=w*(.74+(i%5)*.065),shift=(i%2?1:-1)*(14+(i%4)*13),p=[[st,y],[mid-48,y],[mid,y+shift],[end-44,y+shift],[end,y+shift+(i%3-1)*35],[w+22,y+shift+(i%3-1)*35]];let lens=[0];for(let j=1;j<p.length;j++)lens.push(lens[j-1]+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]));paths.push({p,lens,len:lens.at(-1),i})}draw(clock)}
+function point(q,d){const {p,lens,len}=q;d=Math.max(0,Math.min(len,d));let j=1;while(j<lens.length-1&&lens[j]<d)j++;const a=(d-lens[j-1])/(lens[j]-lens[j-1]||1);return[p[j-1][0]+(p[j][0]-p[j-1][0])*a,p[j-1][1]+(p[j][1]-p[j-1][1])*a]}
+function draw(t){x.clearRect(0,0,w,h);let g=x.createRadialGradient(w*.8,h*.46,0,w*.8,h*.46,w*.55);g.addColorStop(0,'rgba(117,140,34,.13)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);x.lineWidth=1;for(const q of paths){const {p,i,len}=q;x.strokeStyle=i%4===0?'rgba(211,226,149,.28)':'rgba(137,162,85,.18)';x.beginPath();p.forEach((a,j)=>j?x.lineTo(...a):x.moveTo(...a));x.stroke();for(let j=0;j<p.length-1;j+=2){x.fillStyle='rgba(174,199,92,.43)';x.fillRect(p[j][0]-1.6,p[j][1]-1.6,3.2,3.2)}if(i%3===0){const d=((t*(.055+(i%5)*.006)+i*111)% (len+120))-60;for(let k=0;k<16;k++){const a=point(q,d-k*3);x.fillStyle='rgba(216,255,0,'+(.8*(1-k/16))+')';x.fillRect(a[0]-1.5,a[1]-1.5,3,3)}const a=point(q,d);x.fillStyle='#d8ff00';x.fillRect(a[0]-2,a[1]-2,4,4)}}}
+function tick(t){frame=0;if(paused||reduced.matches||!visible||document.hidden){last=0;return}if(!last)last=t;clock+=Math.min(50,t-last);last=t;draw(clock);frame=requestAnimationFrame(tick)}
+function run(){if(!frame&&!paused&&!reduced.matches&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+b.addEventListener('click',()=>{paused=!paused;b.setAttribute('aria-pressed',String(paused));b.setAttribute('aria-label',paused?'Включить анимацию фона':'Приостановить анимацию фона');b.textContent=paused?'▶':'Ⅱ';if(paused){cancelAnimationFrame(frame);frame=0;last=0}else run()});
+new ResizeObserver(setup).observe(c);if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()}).observe(c);document.addEventListener('visibilitychange',run);reduced.addEventListener?.('change',()=>{if(reduced.matches)draw(0);else run()});setup();run()})();
+</script>
 </body>
 </html>
