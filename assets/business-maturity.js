@@ -234,16 +234,12 @@ function renderResult(scroll = true) {
   if (reviewLink) reviewLink.href = '#assessment-lead-gate';
   if (scroll) resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-showResultButton.addEventListener('click', () => renderResult());
+
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!currentResult) {
-    note.textContent = 'Сначала нажмите «Показать мой результат».';
-    note.dataset.state = 'error';
-    return;
-  }
   if (!form.reportValidity()) return;
+  currentResult = assess();
   const submit = form.querySelector('button[type="submit"]');
   const oldLabel = submit.textContent;
   submit.disabled = true;
@@ -278,6 +274,7 @@ form.addEventListener('submit', async (event) => {
     note.textContent = reply.emailSent
       ? 'Готово: результат отправлен на вашу почту, заявка и ответы сохранены в CRM. Менеджер «ИМЕНА» свяжется с вами.'
       : 'Заявка и ответы сохранены в CRM. Результат остаётся на экране, но письмо не отправилось автоматически. Менеджер «ИМЕНА» сможет связаться с вами по телефону.';
+    renderResult();
     submit.textContent = 'Заявка отправлена';
   } catch (error) {
     note.textContent = error.message || 'Не удалось отправить заявку. Попробуйте ещё раз.';
