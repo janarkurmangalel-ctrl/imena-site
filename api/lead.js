@@ -89,6 +89,9 @@ module.exports = async function handler(req, res) {
     if (isOutsourcing && staffCount && (!/^\d+$/.test(staffCount) || Number(staffCount) > 1000000)) {
       return reply(res, 400, { ok: false, message: 'Укажите корректное количество сотрудников в штате.' });
     }
+    if (isAssessment && (!position || !company)) {
+      return reply(res, 400, { ok: false, message: 'Укажите компанию и должность для получения результата.' });
+    }
     if (isAssessment && (!assessment || !Number.isInteger(assessmentScore) || assessmentScore < 0 || assessmentScore > 100 || !assessmentLevel || !assessmentRecommendation || (!email || email.indexOf('@') < 1 || email.lastIndexOf('.') < email.indexOf('@') + 2 || email.lastIndexOf('.') === email.length - 1 || email.includes(' ')) || assessmentAnswers.length !== 42)) {
       return reply(res, 400, { ok: false, message: 'Проверьте e-mail и завершите диагностику перед отправкой.' });
     }
