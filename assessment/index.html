@@ -113,10 +113,23 @@
           <p>Отмечайте только те пункты, которые действительно выполняются в компании на постоянной основе.</p>
         </div>
         <div class="assessment-principles" id="assessment-principles"></div>
-        <div class="assessment-show-result-wrap">
-          <button class="button assessment-submit" id="assessment-show-result" type="button">Показать мой результат</button>
-          <p class="assessment-form-note">Результат появится сразу. Контакты понадобятся только если вы захотите получить его по e-mail и обсудить с Жанарой.</p>
-        </div>
+        <section class="assessment-gate" id="assessment-lead-gate" aria-labelledby="assessment-gate-title" hidden>
+          <p class="assessment-kicker">ПОЛУЧИТЬ РЕЗУЛЬТАТ И ОБСУДИТЬ ЕГО</p>
+          <h3 id="assessment-gate-title">Ваши данные для получения результата</h3>
+          <p>Укажите контакты, чтобы увидеть результат, получить его на e-mail и запросить звонок менеджера «ИМЕНА».</p>
+          <form id="assessment-lead-form">
+            <div class="assessment-form-grid">
+              <label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="100"></label>
+              <label>Компания<input name="company" autocomplete="organization" required maxlength="150"></label>
+              <label>Должность<input name="position" required autocomplete="organization-title" maxlength="150"></label>
+              <label>Телефон для звонка<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required maxlength="50"></label>
+              <label>E-mail для результата<input name="email" type="email" autocomplete="email" placeholder="name@company.kz" required maxlength="180"></label>
+            </div>
+            <label class="assessment-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных, отправку результата на указанный e-mail и звонок по итогам диагностики. Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label>
+            <button class="button assessment-submit" type="submit" id="assessment-show-result">Получить результат диагностики</button>
+            <p class="assessment-form-note" id="assessment-form-note" role="status" aria-live="polite">Контакты, уровень и ответы будут переданы в CRM «ИМЕНА».</p>
+          </form>
+        </section>
 
         <section class="assessment-result" id="assessment-result" aria-live="polite" hidden>
           <p class="assessment-kicker">ВАШ РЕЗУЛЬТАТ</p>
@@ -126,26 +139,10 @@
           <div class="assessment-next-step"><strong>Рекомендуемый следующий шаг</strong><p id="assessment-recommendation"></p></div>
           <div id="assessment-lifecycle-summary" class="assessment-next-step" hidden><strong>Предварительная стадия развития</strong><p id="assessment-lifecycle-text"></p></div>
           <div class="assessment-level-service"><p>Возможное решение ИМЕНА для вашего уровня:</p><a id="assessment-service-link" href="/#services">Подобрать решение ↗</a></div>
-          <p class="assessment-followup">Хотите получить результат на e-mail и обсудить его со специалистом? Оставьте контакты ниже — менеджер «ИМЕНА» свяжется с вами и поможет определить подходящий формат работы.</p>
+          <p class="assessment-followup">Менеджер «ИМЕНА» свяжется с вами, чтобы обсудить результат и возможные следующие шаги.</p>
         </section>
 
-        <section class="assessment-gate" id="assessment-lead-gate" aria-labelledby="assessment-gate-title" hidden>
-          <p class="assessment-kicker">ПОЛУЧИТЬ РЕЗУЛЬТАТ И ОБСУДИТЬ ЕГО</p>
-          <h3 id="assessment-gate-title">Отправим оценку на почту и свяжемся с вами</h3>
-          <p>Результат уже доступен на экране. По желанию отправьте его себе на e-mail и оставьте заявку на звонок менеджера «ИМЕНА».</p>
-          <form id="assessment-lead-form">
-            <div class="assessment-form-grid">
-              <label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="100"></label>
-              <label>Компания<input name="company" autocomplete="organization" required maxlength="150"></label>
-              <label>Должность<input name="position" autocomplete="organization-title" maxlength="150"></label>
-              <label>Телефон для звонка<input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required maxlength="50"></label>
-              <label>E-mail для результата<input name="email" type="email" autocomplete="email" placeholder="name@company.kz" required maxlength="180"></label>
-            </div>
-            <label class="assessment-consent"><input name="consent" type="checkbox" value="yes" required><span>Согласен(на) на обработку персональных данных, отправку результата на указанный e-mail и звонок по итогам диагностики. Согласие предоставляется на условиях <a class="imena-policy-link" href="/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a> (включая передачу необходимым поставщикам услуг).</span></label>
-            <button class="button assessment-submit" type="submit">Отправить результат и запросить звонок</button>
-            <p class="assessment-form-note" id="assessment-form-note" role="status" aria-live="polite">Контакты, уровень и ответы будут переданы в CRM «ИМЕНА».</p>
-          </form>
-        </section>
+
       </div>
     </section>
   </main>
@@ -156,6 +153,6 @@
     <div><a href="tel:+77754113033">+7 775 411 30 33</a><a href="mailto:zhanara@imena.kz">zhanara@imena.kz</a><a href="https://instagram.com/imena.kz" target="_blank" rel="noreferrer">Instagram</a></div>
   <div class="imena-privacy-links"><a href="/privacy/">Политика конфиденциальности</a><button type="button" class="imena-cookie-settings" data-imena-cookie-settings>Настройки cookie</button></div>
 </footer>
-  <script src="../assets/business-maturity.js?v=20261229-recalculate" defer></script>
+  <script src="../assets/business-maturity.js?v=20270101-required" defer></script>
 </body>
 </html>
